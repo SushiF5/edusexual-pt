@@ -289,7 +289,7 @@ export default function Home() {
             </div>
           )}
 
-          <main id="main-content" aria-labelledby={`tab-${activeTab}`} className="max-w-6xl mx-auto px-4 md:px-6 py-6 md:py-8 flex-1 w-full">
+          <main id="main-content" tabIndex={-1} aria-labelledby={`tab-${activeTab}`} className="max-w-6xl mx-auto px-4 md:px-6 py-6 md:py-8 flex-1 w-full outline-none">
             <ErrorBoundary>
               <Suspense fallback={<TabSkeleton />}>
                 <TabContent

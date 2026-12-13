@@ -109,6 +109,20 @@ export const helplinesData: Helpline[] = [
     audience: ["jovens", "adultos"]
   },
   {
+    id: "emergencia-social-144",
+    name: "Emergência Social (Segurança Social)",
+    entity: "Instituto da Segurança Social",
+    phone: "144",
+    rawPhone: "144",
+    hours: "Atendimento nacional gratuito — consulte horários no site oficial",
+    cost: "Gratuito",
+    isAnonymous: false,
+    description: "Linha gratuita da Segurança Social para situações de risco social urgente: violência doméstica, famílias em crise, pessoas em situação de sem-abrigo e proteção de crianças e jovens em perigo.",
+    badge: "Gratuito Nacional",
+    website: "https://www.seg-social.pt",
+    audience: ["criancas", "jovens", "adultos"]
+  },
+  {
     id: "emergencia-112",
     name: "Número Nacional de Emergência",
     entity: "Proteção Civil e Emergência Médica (INEM / PSP / GNR)",

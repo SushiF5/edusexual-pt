@@ -1,10 +1,17 @@
 import { test, expect, type Page } from "@playwright/test";
 
+// Locale fixa pt-PT: seletores PT determinísticos (Chromium headless usa en-US).
+test.use({ locale: "pt-PT" });
+
 async function selectAudience(page: Page, audience: "criancas" | "jovens" | "adultos") {
   const dialog = page.getByRole("dialog");
   await expect(dialog).toBeVisible();
-  await page.getByRole("button", { name: /Crianças|Jovens|Adultos/i }).filter({ hasText: audience === "criancas" ? /Crianças/i : audience === "jovens" ? /Jovens/i : /Adultos/i }).first().click();
-  await expect(dialog).toBeHidden();
+  const button = page.getByRole("button", { name: /Crianças|Jovens|Adultos/i }).filter({ hasText: audience === "criancas" ? /Crianças/i : audience === "jovens" ? /Jovens/i : /Adultos/i }).first();
+  // Retry-safe: clique antes da hidratação React é ignorado — repetir até fechar.
+  await expect(async () => {
+    await button.click({ timeout: 2000 });
+    await expect(dialog).toBeHidden({ timeout: 2000 });
+  }).toPass({ timeout: 20000 });
 }
 
 async function openTab(page: Page, tabId: "home" | "podcast" | "recursos" | "quiz" | "faq" | "duvidas") {
@@ -63,7 +70,7 @@ test.describe("EduSexual PT — PodcastTab E2E", () => {
     await selectAudience(page, "jovens");
     await openTab(page, "podcast");
 
-    await expect(page.getByText(/Não foi possível carregar os episódios/i)).toBeVisible();
+    await expect(page.getByText(/Erro ao carregar episódios/i)).toBeVisible();
     await expect(page.getByRole("button", { name: /Tentar novamente/i })).toBeVisible();
   });
 });
@@ -74,7 +81,7 @@ test.describe("EduSexual PT — ResourcesTab E2E", () => {
     await selectAudience(page, "jovens");
     await openTab(page, "recursos");
 
-    await expect(page.getByRole("heading", { name: /Guias e Recursos/i })).toBeVisible();
+    await expect(page.getByRole("heading", { name: /Aprender & Recursos Educativos/i })).toBeVisible();
     const firstGuide = page.getByRole("button", { name: /Abrir guia/i }).first();
     await expect(firstGuide).toBeVisible();
   });

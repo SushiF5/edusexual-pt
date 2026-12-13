@@ -1,14 +1,53 @@
 import { test, expect, type Page } from "@playwright/test";
 
+// Locale fixa pt-PT: seletores PT determinísticos (Chromium headless usa en-US).
+test.use({ locale: "pt-PT" });
+
 async function selectAudience(page: Page, audience: "criancas" | "jovens" | "adultos") {
   const dialog = page.getByRole("dialog");
   await expect(dialog).toBeVisible();
-  await page.getByRole("button", { name: /Crianças|Jovens|Adultos/i }).filter({ hasText: audience === "criancas" ? /Crianças/i : audience === "jovens" ? /Jovens/i : /Adultos/i }).first().click();
-  await expect(dialog).toBeHidden();
+  const button = page.getByRole("button", { name: /Crianças|Jovens|Adultos/i }).filter({ hasText: audience === "criancas" ? /Crianças/i : audience === "jovens" ? /Jovens/i : /Adultos/i }).first();
+  // Retry-safe: clique antes da hidratação React é ignorado — repetir até fechar.
+  await expect(async () => {
+    await button.click({ timeout: 2000 });
+    await expect(dialog).toBeHidden({ timeout: 2000 });
+  }).toPass({ timeout: 20000 });
 }
 
+// Navegação atual por hubs: quiz/faq/duvidas são sub-abas de
+// ferramentas/recursos/direitos (ver navTabIds no HeaderNav).
 async function openTab(page: Page, tabId: "home" | "podcast" | "recursos" | "quiz" | "faq" | "duvidas") {
-  await page.locator(`#tab-${tabId}`).click();
+  switch (tabId) {
+    case "quiz": {
+      await page.locator("#tab-ferramentas").click();
+      const pill = page.locator("#main-content").getByRole("button", { name: /Quiz/i }).first();
+      await expect(async () => {
+        await pill.click({ timeout: 2000 });
+        await expect(page.getByRole("button", { name: /Começar Quiz/i })).toBeVisible({ timeout: 2000 });
+      }).toPass({ timeout: 20000 });
+      break;
+    }
+    case "faq": {
+      await page.locator("#tab-recursos").click();
+      const pill = page.locator("#main-content").getByRole("button", { name: /FAQ/i }).first();
+      await expect(async () => {
+        await pill.click({ timeout: 2000 });
+        await expect(page.getByRole("heading", { name: /Perguntas Frequentes/i })).toBeVisible({ timeout: 2000 });
+      }).toPass({ timeout: 20000 });
+      break;
+    }
+    case "duvidas": {
+      await page.locator("#tab-direitos").click();
+      const pill = page.locator("#main-content").getByRole("button", { name: /Tira Dúvidas/i }).first();
+      await expect(async () => {
+        await pill.click({ timeout: 2000 });
+        await expect(page.getByRole("heading", { name: /Tira as tuas Dúvidas/i })).toBeVisible({ timeout: 2000 });
+      }).toPass({ timeout: 20000 });
+      break;
+    }
+    default:
+      await page.locator(`#tab-${tabId}`).click();
+  }
   await expect(page.locator("#main-content")).toBeVisible();
 }
 
@@ -54,6 +93,8 @@ test.describe("EduSexual PT — smoke E2E", () => {
     await page.goto("/");
     await selectAudience(page, "jovens");
 
+    // O alternador de tema vive no popover de Definições do cabeçalho.
+    await page.getByRole("button", { name: /Definições/i }).click();
     const toggle = page.getByRole("button", { name: /Modo (escuro|claro)/i });
     await expect(toggle).toBeVisible();
     const before = await page.evaluate(() => document.documentElement.classList.contains("dark"));
@@ -84,7 +125,7 @@ test.describe("EduSexual PT — smoke E2E", () => {
 
     await expect(page.getByRole("heading", { name: /Tira.*Dúvidas/i })).toBeVisible();
 
-    const nameInput = page.getByRole("textbox", { name: /Nome.*opcional/i });
+    const nameInput = page.getByRole("textbox", { name: /Como te queres chamar/i });
     await expect(nameInput).toBeVisible();
 
     const questionInput = page.getByRole("textbox", { name: /A tua pergunta/i });

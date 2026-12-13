@@ -31,7 +31,12 @@ export default function RightsTab({
     }
   }, [initialSection]);
 
-  const filteredHelplines = helplinesData.filter((h) => {
+  // Só mostra contactos relevantes para a audiência ativa (ex.: SOS Criança para
+  // crianças/jovens, APAV e Rede ex aequo para jovens/adultos). Os banners de
+  // emergência 112 / SNS 24 ficam sempre visíveis acima da grelha.
+  const audienceHelplines = helplinesData.filter((h) => h.audience.includes(audience));
+
+  const filteredHelplines = audienceHelplines.filter((h) => {
     if (!searchQuery.trim()) return true;
     const q = searchQuery.toLowerCase();
     return (
@@ -111,6 +116,7 @@ export default function RightsTab({
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 bg-white dark:bg-gray-800 p-3.5 rounded-3xl border border-gray-100 dark:border-gray-700 shadow-sm">
         <div className="flex flex-wrap gap-2">
           <button
+            aria-pressed={activeSection === "helplines"}
             onClick={() => setActiveSection("helplines")}
             className={`px-4 py-2.5 rounded-2xl text-xs md:text-sm font-bold transition flex items-center gap-2 ${
               activeSection === "helplines"
@@ -119,10 +125,11 @@ export default function RightsTab({
             }`}
           >
             <span>📞</span>
-            <span>Linhas de Apoio ({helplinesData.length})</span>
+            <span>Linhas de Apoio ({audienceHelplines.length})</span>
           </button>
 
           <button
+            aria-pressed={activeSection === "rights"}
             onClick={() => setActiveSection("rights")}
             className={`px-4 py-2.5 rounded-2xl text-xs md:text-sm font-bold transition flex items-center gap-2 ${
               activeSection === "rights"
@@ -135,6 +142,7 @@ export default function RightsTab({
           </button>
 
           <button
+            aria-pressed={activeSection === "duvidas"}
             onClick={() => setActiveSection("duvidas")}
             className={`px-4 py-2.5 rounded-2xl text-xs md:text-sm font-bold transition flex items-center gap-2 ${
               activeSection === "duvidas"
@@ -150,7 +158,8 @@ export default function RightsTab({
         {activeSection !== "duvidas" && (
           <div className="relative">
             <input
-              type="text"
+              type="search"
+              aria-label="Pesquisar contacto ou direito"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Pesquisar contacto ou direito..."
@@ -164,6 +173,15 @@ export default function RightsTab({
       {/* Helplines Grid */}
       {activeSection === "helplines" && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {filteredHelplines.length === 0 && (
+            <div role="status" aria-live="polite" className="md:col-span-2 text-center py-10 text-gray-500 dark:text-gray-400 bg-white dark:bg-gray-800 rounded-3xl border border-gray-100 dark:border-gray-700">
+              <span className="text-2xl block mb-2" aria-hidden="true">🔍</span>
+              <p className="text-sm font-semibold">
+                Nenhum contacto encontrado{searchQuery.trim() ? <> para &ldquo;{searchQuery}&rdquo;</> : ""}.
+              </p>
+              <p className="text-xs mt-1">Tenta outros termos de pesquisa.</p>
+            </div>
+          )}
           {filteredHelplines.map((item) => {
             const bookmarked = isBookmarked(item.id);
 
@@ -255,6 +273,14 @@ export default function RightsTab({
           </div>
 
           <div className="grid grid-cols-1 gap-4">
+            {filteredRights.length === 0 && (
+              <div role="status" aria-live="polite" className="text-center py-10 text-gray-500 dark:text-gray-400 bg-white dark:bg-gray-800 rounded-3xl border border-gray-100 dark:border-gray-700">
+                <p className="text-sm font-semibold">
+                  Nenhum direito encontrado{searchQuery.trim() ? <> para &ldquo;{searchQuery}&rdquo;</> : ""}.
+                </p>
+                <p className="text-xs mt-1">Tenta outros termos de pesquisa.</p>
+              </div>
+            )}
             {filteredRights.map((right) => {
               const bookmarked = isBookmarked(right.id);
 

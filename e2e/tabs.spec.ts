@@ -96,7 +96,7 @@ test.describe("EduSexual PT — ResourcesTab E2E", () => {
 
     await expect(page.getByRole("button", { name: /Guardar como PDF/i })).toBeVisible();
     await expect(page.getByRole("button", { name: /Ver todos os guias/i })).toBeVisible();
-    await expect(page.getByRole("link", { name: /Download HTML/i })).toBeVisible();
+    await expect(page.getByRole("link", { name: /Download PDF/i })).toBeVisible();
 
     await page.getByRole("button", { name: /Ver todos os guias/i }).click();
     await expect(page.getByRole("button", { name: /Abrir guia/i }).first()).toBeVisible();

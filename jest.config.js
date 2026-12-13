@@ -6,6 +6,8 @@ module.exports = {
     "^@/(.*)$": "<rootDir>/src/$1",
   },
   setupFilesAfterEnv: ["<rootDir>/jest.setup.ts"],
+  modulePathIgnorePatterns: ["<rootDir>/.next/"],
+  testPathIgnorePatterns: ["<rootDir>/.next/"],
   testMatch: ["**/__tests__/**/*.(test|spec).(ts|tsx|js|jsx)"],
   transform: {
     "^.+\\.tsx?$": ["ts-jest", {

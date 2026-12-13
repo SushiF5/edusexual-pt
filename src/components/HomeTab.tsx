@@ -2,7 +2,7 @@
 
 import { useState, useMemo, useEffect } from "react";
 import Image from "next/image";
-import { loadTopicsByAudience } from "@/data/content-topics";
+import { loadTopicsByAudience } from "@/data/topics-loader";
 import { useI18n } from "@/i18n/context";
 import { LazyAudioPlayer } from "@/components/AudioPlayer";
 import { LazySection } from "@/components/LazySection";

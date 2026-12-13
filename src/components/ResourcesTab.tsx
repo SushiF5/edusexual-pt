@@ -147,7 +147,7 @@ export default function ResourcesTab({
                   </button>
                   <a
                     href={`/api/pdf?id=${guide.id}`}
-                    download={`${guide.id}.html`}
+                    download={`${guide.id}.pdf`}
                     className="btn-secondary"
                     aria-label={t.download}
                   >

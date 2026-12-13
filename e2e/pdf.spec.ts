@@ -31,12 +31,12 @@ test.describe("EduSexual PT — PDF download E2E", () => {
     await selectAudience(page, "jovens");
     await openTab(page, "recursos");
 
-    // Abre o primeiro guia para expor o link "Download HTML" (que aponta para /api/pdf).
+    // Abre o primeiro guia para expor o link "Download PDF" (que aponta para /api/pdf).
     const firstGuide = page.getByRole("button", { name: /Abrir guia/i }).first();
     await expect(firstGuide).toBeVisible();
     await firstGuide.click();
 
-    const downloadLink = page.getByRole("link", { name: /Download HTML/i });
+    const downloadLink = page.getByRole("link", { name: /Download PDF/i });
     await expect(downloadLink).toBeVisible();
 
     const href = await downloadLink.getAttribute("href");
@@ -55,7 +55,7 @@ test.describe("EduSexual PT — PDF download E2E", () => {
     expect(header).toBe("%PDF-");
   });
 
-  test("o download do PDF é acionado pelo botão Guardar como PDF", async ({ page }) => {
+  test("o download do PDF é acionado pelo link Download PDF", async ({ page }) => {
     await page.goto("/");
     await selectAudience(page, "jovens");
     await openTab(page, "recursos");
@@ -63,18 +63,15 @@ test.describe("EduSexual PT — PDF download E2E", () => {
     const firstGuide = page.getByRole("button", { name: /Abrir guia/i }).first();
     await firstGuide.click();
 
-    const pdfButton = page.getByRole("button", { name: /Guardar como PDF/i });
-    await expect(pdfButton).toBeVisible();
+    const downloadLink = page.getByRole("link", { name: /Download PDF/i });
+    await expect(downloadLink).toBeVisible();
 
     const [download] = await Promise.all([
       page.waitForEvent("download"),
-      pdfButton.click(),
+      downloadLink.click(),
     ]);
 
-    // O nome sugerido reflete o guia; validamos que termina em .pdf.
-    const suggested = download.suggestedFilename();
-    expect(suggested).toMatch(/\.pdf$/);
-
+    expect(download.suggestedFilename()).toMatch(/\.pdf$/);
     const stream = await download.createReadStream();
     expect(stream).not.toBeNull();
   });

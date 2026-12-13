@@ -49,7 +49,19 @@ describe("GlobalSearchModal", () => {
       target: { value: "pílula" },
     });
     await waitFor(() => {
-      expect(screen.getAllByText(/pílula do dia seguinte/i)).toHaveLength(3);
+      expect(screen.getAllByText(/pílula do dia seguinte/i).length).toBeGreaterThanOrEqual(3);
+    });
+  });
+
+  it("includes topics and articles from the complete content aggregator", async () => {
+    mount(
+      <GlobalSearchModal isOpen={true} onClose={onClose} onNavigateTab={onNavigateTab} />
+    );
+    fireEvent.change(screen.getByPlaceholderText(/pesquisar/i), {
+      target: { value: "O que é a puberdade?" },
+    });
+    await waitFor(() => {
+      expect(screen.getByText("O que é a puberdade?")).toBeInTheDocument();
     });
   });
 
@@ -85,7 +97,7 @@ describe("GlobalSearchModal", () => {
       target: { value: "pílula" },
     });
     await waitFor(() => {
-      expect(screen.getAllByText(/pílula do dia seguinte/i)).toHaveLength(3);
+      expect(screen.getAllByText(/pílula do dia seguinte/i).length).toBeGreaterThanOrEqual(3);
     });
     fireEvent.click(screen.getAllByText(/pílula do dia seguinte/i)[0]);
     expect(onNavigateTab).toHaveBeenCalled();

@@ -23,7 +23,7 @@ async function openTab(page: Page, tabId: "home" | "podcast" | "recursos" | "qui
       const pill = page.locator("#main-content").getByRole("button", { name: /Quiz/i }).first();
       await expect(async () => {
         await pill.click({ timeout: 2000 });
-        await expect(page.getByRole("button", { name: /Começar Quiz/i })).toBeVisible({ timeout: 2000 });
+        await expect(page.getByRole("progressbar")).toBeVisible({ timeout: 2000 });
       }).toPass({ timeout: 20000 });
       break;
     }
@@ -66,7 +66,7 @@ test.describe("EduSexual PT — smoke E2E", () => {
     await selectAudience(page, "jovens");
 
     await openTab(page, "quiz");
-    await expect(page.getByRole("button", { name: /Começar Quiz/i })).toBeVisible();
+    await expect(page.getByRole("progressbar")).toBeVisible();
 
     await openTab(page, "faq");
     await expect(page.getByRole("heading", { name: /Perguntas Frequentes/i })).toBeVisible();
@@ -108,7 +108,6 @@ test.describe("EduSexual PT — smoke E2E", () => {
     await selectAudience(page, "jovens");
     await openTab(page, "quiz");
 
-    await page.getByRole("button", { name: /Começar Quiz/i }).click();
     await expect(page.getByRole("progressbar")).toBeVisible();
 
     const firstOption = page.locator('#main-content button[aria-label^="A)"]').first();
@@ -131,7 +130,7 @@ test.describe("EduSexual PT — smoke E2E", () => {
     const questionInput = page.getByRole("textbox", { name: /A tua pergunta/i });
     await expect(questionInput).toBeVisible();
 
-    const submitBtn = page.getByRole("button", { name: /Enviar pergunta/i });
+    const submitBtn = page.getByRole("button", { name: /Submeter Pergunta Anónima/i });
     await expect(submitBtn).toBeVisible();
     await expect(submitBtn).toBeDisabled();
 

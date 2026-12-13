@@ -41,13 +41,13 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   output: "standalone",
+  // @react-pdf/renderer (react-reconciler/pdfkit) não deve ser bundled pelo
+  // Turbopack/webpack no servidor — em dev rebentava com
+  // "Cannot read properties of undefined (reading 'S')" ao gerar o PDF.
+  serverExternalPackages: ["@react-pdf/renderer"],
   images: {
     formats: ["image/avif", "image/webp"],
     remotePatterns: [{ protocol: "https", hostname: "**.vercel.app" }],
-  },
-  // Improve cache for podcast RSS
-  experimental: {
-    optimizePackageImports: ["@react-pdf/renderer"],
   },
   async headers() {
     return [

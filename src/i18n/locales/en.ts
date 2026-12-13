@@ -46,7 +46,7 @@ export const en: TranslationKeys = {
   viewAllGuides: "View all guides",
   howToPdfTitle: "How to save as PDF?",
   howToPdfDesc: 'Open a guide, click "Save as PDF" and the browser will open the print dialog. Choose "Save as PDF" instead of printing.',
-  download: "Download HTML",
+  download: "Download PDF",
   questionOf: "Question",
   points: "Points",
   next: "Next",

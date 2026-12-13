@@ -1,24 +1,13 @@
 import type { Topic } from "./content-types";
-import { Audience } from "@/types";
+import { topicsCriancas } from "./content-topics-criancas";
+import { topicsJovens } from "./content-topics-jovens";
+import { topicsAdultos } from "./content-topics-adultos";
 
-// Lazy-loaded topic modules by audience
-const topicModules: Record<Audience, () => Promise<{ default: Topic[] }>> = {
-  criancas: () => import("./content-topics-criancas"),
-  jovens: () => import("./content-topics-jovens"),
-  adultos: () => import("./content-topics-adultos"),
-};
+// Agregador completo para pesquisa global, testes e verificações de integridade.
+// Os componentes que só precisam de uma audiência devem usar topics-loader.ts
+// para manter o carregamento por audiência e o code-splitting.
+export const topics: Topic[] = [...topicsCriancas, ...topicsJovens, ...topicsAdultos];
 
-/**
- * Dynamically loads topics for a specific audience.
- * Only the relevant audience's chunk is fetched, reducing initial bundle size.
- */
-export async function loadTopicsByAudience(audience: Audience): Promise<Topic[]> {
-  const mod = await topicModules[audience]();
-  return mod.default;
-}
-
-/**
- * Synchronous topics array for backward compatibility (tests, integrity checks).
- * In production, prefer loadTopicsByAudience() for code-splitting.
- */
-export const topics: Topic[] = [];
+export { topicsCriancas } from "./content-topics-criancas";
+export { topicsJovens } from "./content-topics-jovens";
+export { topicsAdultos } from "./content-topics-adultos";

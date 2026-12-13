@@ -12,7 +12,7 @@ jest.mock("@/i18n/context", () => ({
       openGuide: "Abrir guia",
       noGuides: "Sem guias",
       saveAsPdf: "Guardar como PDF",
-      download: "Download HTML",
+      download: "Download PDF",
       viewAllGuides: "Ver todos",
       howToPdfTitle: "Como guardar?",
       howToPdfDesc: "Usa a impressão do browser.",
@@ -101,7 +101,7 @@ describe("ResourcesTab", () => {
     render(<ResourcesTab audience="jovens" />);
     fireEvent.click(screen.getByText("Guia de Consentimento"));
     expect(screen.getByText("Guardar como PDF")).toBeInTheDocument();
-    expect(screen.getByText("Download HTML")).toBeInTheDocument();
+    expect(screen.getByText("Download PDF")).toBeInTheDocument();
     expect(screen.getByText("Ver todos")).toBeInTheDocument();
   });
 
@@ -122,9 +122,9 @@ describe("ResourcesTab", () => {
   it("has correct download link", () => {
     render(<ResourcesTab audience="jovens" />);
     fireEvent.click(screen.getByText("Guia de Consentimento"));
-    const link = screen.getByText("Download HTML").closest("a");
+    const link = screen.getByText("Download PDF").closest("a");
     expect(link).toHaveAttribute("href", "/api/pdf?id=guia-consentimento");
-    expect(link).toHaveAttribute("download", "guia-consentimento.html");
+    expect(link).toHaveAttribute("download", "guia-consentimento.pdf");
   });
 
   it("calls window.print when print button clicked", () => {

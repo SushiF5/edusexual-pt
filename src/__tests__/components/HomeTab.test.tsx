@@ -89,7 +89,7 @@ const mockTopics = [
   },
 ];
 
-jest.mock("@/data/content-topics", () => ({
+jest.mock("@/data/topics-loader", () => ({
   loadTopicsByAudience: jest.fn((audience: Audience) =>
     Promise.resolve(mockTopics.filter((t) => t.audience === audience))
   ),

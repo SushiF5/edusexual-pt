@@ -46,7 +46,7 @@ export const es: TranslationKeys = {
   viewAllGuides: "Ver todas las guías",
   howToPdfTitle: "¿Cómo guardar como PDF?",
   howToPdfDesc: 'Abre una guía, haz clic en "Guardar como PDF" y el navegador abrirá la ventana de impresión. Elige "Guardar como PDF" en vez de imprimir.',
-  download: "Descargar HTML",
+  download: "Descargar PDF",
   questionOf: "Pregunta",
   points: "Puntos",
   next: "Siguiente",

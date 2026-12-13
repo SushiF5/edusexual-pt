@@ -2,6 +2,7 @@ import React from "react";
 import { render, screen } from "@testing-library/react";
 import { I18nProvider } from "@/i18n/context";
 import ResourcesInPortugal from "@/components/ResourcesInPortugal";
+import { helplinesData } from "@/data/content-rights-helplines";
 
 function mount(ui: React.ReactNode) {
   return render(<I18nProvider>{ui}</I18nProvider>);
@@ -79,7 +80,10 @@ describe("ResourcesInPortugal", () => {
   it("shows website links for helplines that have them", () => {
     mount(<ResourcesInPortugal />);
     const siteLinks = screen.getAllByText("🌐 Site");
-    expect(siteLinks.length).toBe(6);
+    const expectedSites = helplinesData.filter(
+      (helpline) => helpline.audience.includes("jovens") && helpline.website
+    ).length;
+    expect(siteLinks.length).toBe(expectedSites);
     const apavLi = screen.getByText("Linha de Apoio à Vítima (APAV)").closest("li");
     const apavSite = apavLi?.querySelector("a[href='https://apav.pt']");
     expect(apavSite).toBeInTheDocument();

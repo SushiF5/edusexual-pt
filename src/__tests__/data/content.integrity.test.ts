@@ -5,6 +5,13 @@ import { guides } from "@/data/content-guides";
 
 describe("Content Integrity", () => {
   describe("Topics", () => {
+    it("loads the complete topic aggregator", () => {
+      expect(topics.length).toBeGreaterThan(0);
+      expect(new Set(topics.map((topic) => topic.audience))).toEqual(
+        new Set(["criancas", "jovens", "adultos"])
+      );
+    });
+
     it("all topic IDs are unique", () => {
       const ids = topics.map((t) => t.id);
       const uniqueIds = new Set(ids);

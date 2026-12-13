@@ -1,8 +1,6 @@
-// Re-export all content types and base aggregators
-// Note: For lazy loading by audience, use the dedicated loaders:
-// - topics-loader.ts for topics
-// - quiz-loader.ts for quizzes
-// - faq-loader.ts for FAQs
+// Re-export all content types and base aggregators.
+// Para carregar tópicos por audiência sem importar o agregador completo,
+// usa topics-loader.ts.
 
 export type { Topic, Article, QuizQuestion, FAQEntry, Guide } from "./content-types";
 

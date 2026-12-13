@@ -13,7 +13,6 @@ import HomeTab from "@/components/HomeTab";
 import HeaderNav from "@/components/HeaderNav";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import BookmarksModal from "@/components/BookmarksModal";
-import GlobalSearchModal from "@/components/GlobalSearchModal";
 import { useKeyboardShortcuts } from "@/lib/useKeyboardShortcuts";
 
 const QuizTab = dynamic(() => import("@/components/QuizTab"), { ssr: false, loading: () => <TabSkeleton /> });
@@ -24,6 +23,8 @@ const ResourcesTab = dynamic(() => import("@/components/ResourcesTab"), { ssr: f
 const ToolsTab = dynamic(() => import("@/components/ToolsTab"), { ssr: false, loading: () => <TabSkeleton /> });
 const GlossaryTab = dynamic(() => import("@/components/GlossaryTab"), { ssr: false, loading: () => <TabSkeleton /> });
 const RightsTab = dynamic(() => import("@/components/RightsTab"), { ssr: false, loading: () => <TabSkeleton /> });
+// A pesquisa agrega todo o conteúdo; só é descarregada quando o modal é aberto.
+const GlobalSearchModal = dynamic(() => import("@/components/GlobalSearchModal"), { ssr: false });
 
 interface AudienceSelectorProps {
   show: boolean;
@@ -250,11 +251,13 @@ export default function Home() {
             onNavigateTab={setActiveTab}
           />
 
-          <GlobalSearchModal
-            isOpen={searchModalOpen}
-            onClose={() => setSearchModalOpen(false)}
-            onNavigateTab={setActiveTab}
-          />
+          {searchModalOpen && (
+            <GlobalSearchModal
+              isOpen={searchModalOpen}
+              onClose={() => setSearchModalOpen(false)}
+              onNavigateTab={setActiveTab}
+            />
+          )}
 
           {helpOpen && (
             <div

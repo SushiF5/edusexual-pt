@@ -10,7 +10,7 @@ import FontSizeControls from "@/components/FontSizeControls";
 export const navTabIds: { id: TabId; icon: string; badge?: string }[] = [
   { id: "home", icon: "🏠" },
   { id: "recursos", icon: "📚" },
-  { id: "ferramentas", icon: "⚙️" },
+  { id: "ferramentas", icon: "🛠️" },
   { id: "podcast", icon: "🎙️" },
   { id: "direitos", icon: "📞" },
 ];
@@ -128,7 +128,7 @@ export default function HeaderNav({
   };
 
   return (
-    <header className="bg-white/90 dark:bg-gray-900/90 backdrop-blur-md border-b border-gray-100 dark:border-gray-800 py-2.5 px-3 md:px-6 sticky top-0 z-50 transition-all relative" role="banner">
+    <header className="bg-white/90 dark:bg-gray-900/90 backdrop-blur-md border-b border-gray-100 dark:border-gray-800 py-2.5 px-3 md:px-6 sticky top-0 z-50 transition-all" role="banner">
       <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
         {/* Brand & Logo */}
         <div className="flex items-center gap-3">
@@ -145,7 +145,7 @@ export default function HeaderNav({
                 EduSexual<span className="text-primary ml-0.5">PT</span>
               </h1>
               <span className="text-[10px] text-gray-500 dark:text-gray-400 font-medium">
-                Educação & Apoio
+                {t.brandTagline || "Educação & Apoio"}
               </span>
             </div>
           </button>
@@ -203,11 +203,11 @@ export default function HeaderNav({
             <button
               onClick={onOpenSearch}
               className="p-2 md:px-3 md:py-1.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 hover:bg-primary/10 text-gray-700 dark:text-gray-300 transition flex items-center gap-1.5 text-xs font-bold shadow-xs"
-              title="Pesquisar em todo o portal (Ctrl+K / ⌘K)"
-              aria-label="Pesquisar em todo o portal"
+              title={`${t.searchPortalAria || "Pesquisar em todo o portal"} (Ctrl+K / ⌘K)`}
+              aria-label={t.searchPortalAria || "Pesquisar em todo o portal"}
             >
-              <span>🔍</span>
-              <span className="hidden md:inline">Pesquisar</span>
+              <span aria-hidden="true">🔍</span>
+              <span className="hidden md:inline">{t.searchButton || "Pesquisar"}</span>
               <kbd className="hidden xl:inline text-[9px] bg-gray-200 dark:bg-gray-700 px-1 py-0.2 rounded font-mono text-gray-500">
                 ⌘K
               </kbd>
@@ -256,7 +256,7 @@ export default function HeaderNav({
                 {/* Language Picker */}
                 <div>
                   <label className="text-[11px] font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500 block mb-2">
-                    Idioma / Language
+                    {t.languageLabel || "Idioma"}
                   </label>
                   <div className="grid grid-cols-3 gap-1 bg-gray-100 dark:bg-gray-700/60 p-1 rounded-xl">
                     {locales.map((l) => (
@@ -284,14 +284,14 @@ export default function HeaderNav({
                     onClick={toggleDarkMode}
                     className="p-1.5 px-3 rounded-xl bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 transition text-xs font-bold flex items-center gap-1.5"
                   >
-                    <span>{darkMode ? "🌙 Modo Escuro" : "☀️ Modo Claro"}</span>
+                    <span>{darkMode ? `🌙 ${t.darkMode}` : `☀️ ${t.lightMode}`}</span>
                   </button>
                 </div>
 
                 {/* Font Size Scaling */}
                 <div className="pt-2 border-t border-gray-100 dark:border-gray-700">
                   <span className="text-[11px] font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500 block mb-2">
-                    Tamanho do Texto
+                    {t.textSizeLabel || t.fontSize}
                   </span>
                   <FontSizeControls />
                 </div>
@@ -370,7 +370,7 @@ export default function HeaderNav({
                 <span>🔄</span>
                 <span>{t.changeProfile}</span>
               </div>
-              <span>Modificar perfil</span>
+              <span>{t.modifyProfile || t.changeProfile}</span>
             </button>
 
             {/* Language Selection */}

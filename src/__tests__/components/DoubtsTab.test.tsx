@@ -227,22 +227,27 @@ describe("DoubtsTab", () => {
   it("renders criancas helplines section", () => {
     render(<DoubtsTab {...defaultProps} audience="criancas" />);
     expect(screen.getByText("Linhas crianca")).toBeInTheDocument();
-    expect(screen.getByText(/Linha Criança/)).toBeInTheDocument();
     expect(screen.getByText(/SOS Criança/)).toBeInTheDocument();
+    expect(screen.getByText("116 111")).toBeInTheDocument();
+    expect(screen.getByText(/SNS 24/)).toBeInTheDocument();
   });
 
   it("renders adultos helplines section", () => {
     render(<DoubtsTab {...defaultProps} audience="adultos" />);
     expect(screen.getByText("Linhas adulto")).toBeInTheDocument();
     expect(screen.getByText(/APAV/)).toBeInTheDocument();
-    expect(screen.getByText(/CPCJ/)).toBeInTheDocument();
+    expect(screen.getByText("116 006")).toBeInTheDocument();
+    expect(screen.getByText(/CIG/)).toBeInTheDocument();
+    expect(screen.getByText("800 202 148")).toBeInTheDocument();
   });
 
   it("renders jovens helplines section", () => {
     render(<DoubtsTab {...defaultProps} audience="jovens" />);
     expect(screen.getByText("Linhas de apoio")).toBeInTheDocument();
     expect(screen.getByText(/SNS 24/)).toBeInTheDocument();
-    expect(screen.getByText(/Linha do Arco-Íris/)).toBeInTheDocument();
+    expect(screen.getByText("808 24 24 24")).toBeInTheDocument();
+    expect(screen.getByText(/Sexualidade em Linha/)).toBeInTheDocument();
+    expect(screen.getByText("800 222 003")).toBeInTheDocument();
   });
 
   it("shows spinner and submitting text when isSending", () => {

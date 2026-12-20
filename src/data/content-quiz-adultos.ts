@@ -44,7 +44,7 @@ export const quizQuestionsAdultos: QuizQuestion[] = [
     question: "Se suspeitar de abuso sexual de uma criança, quem devo contactar?",
     options: ["Ninguém, não é da minha conta", "A polícia (PSP/GNR) ou a Comissão de Proteção de Crianças", "O padre da paróquia", "Esperar que a criança fale sozinha"],
     correctAnswer: 1,
-    explanation: "Deves contactar as autoridades (PSP, GNR), a CPCJ ou a APAV (800 200 2200). Não esperes — a proteção da criança é prioritária."
+    explanation: "Deves contactar as autoridades (PSP, GNR), a CPCJ ou a APAV (116 006). Não esperes — a proteção da criança é prioritária."
   }
 ];
 

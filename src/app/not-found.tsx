@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useI18n } from "@/i18n/context";
 
 export default function NotFound() {
@@ -12,9 +13,9 @@ export default function NotFound() {
         <p className="text-gray-500 dark:text-gray-400 mb-8">
           {t.notFoundDesc}
         </p>
-        <a href="/" className="btn-primary inline-block">
+        <Link href="/" className="btn-primary inline-block">
           {t.notFoundBack}
-        </a>
+        </Link>
       </div>
     </div>
   );

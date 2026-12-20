@@ -179,4 +179,10 @@ export const pt: TranslationKeys = {
   quizShareResult: "Partilhar resultado",
   quizResultCopied: "Resultado copiado!",
   politicaPrivacidade: "Política de Privacidade",
+  searchButton: "Pesquisar",
+  searchPortalAria: "Pesquisar em todo o portal",
+  brandTagline: "Educação & Apoio",
+  languageLabel: "Idioma",
+  textSizeLabel: "Tamanho do Texto",
+  modifyProfile: "Modificar perfil",
 };

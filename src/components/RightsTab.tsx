@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { helplinesData, legalRightsData, Helpline, LegalRight } from "@/data/content-rights-helplines";
+import { helplinesData, legalRightsData } from "@/data/content-rights-helplines";
 import { Audience, BookmarkItem } from "@/types";
 import { useI18n } from "@/i18n";
 import DoubtsTab from "@/components/DoubtsTab";

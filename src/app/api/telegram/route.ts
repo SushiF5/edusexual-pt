@@ -1,22 +1,25 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { checkRateLimit } from "@/lib/rateLimit";
+import { checkRateLimitWithInfo } from "@/lib/rateLimit";
 import { headers } from "next/headers";
 
-function escapeMarkdown(text: string): string {
-  return text.replace(/[_*[\]()~`>#+=|{}.!-]/g, "\\$&");
+function escapeHtml(text: string): string {
+  return text
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
 }
 
 const TelegramSchema = z.object({
   name: z.string().max(100).optional(),
-  question: z.string().min(1, "A pergunta é obrigatória").max(2000),
+  question: z.string().trim().min(1, "A pergunta é obrigatória").max(2000),
   audience: z.enum(["criancas", "jovens", "adultos"]),
 });
 
 export async function POST(req: Request) {
   try {
     const ip = (await headers()).get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
-    const { checkRateLimitWithInfo } = await import("@/lib/rateLimit");
     const rl = checkRateLimitWithInfo(ip, 5, 60000);
     if (!rl.allowed) {
       return NextResponse.json({ error: "Too many requests. Try again later." }, { status: 429, headers: { "Retry-After": String(Math.ceil((rl.retryAfterMs || 60000) / 1000)) } });
@@ -51,12 +54,12 @@ export async function POST(req: Request) {
     const displayName = name?.trim() || "Anónimo";
 
     const text = [
-      "📩 *Nova Pergunta Anónima*",
+      "📩 <b>Nova Pergunta Anónima</b>",
       "",
-      `👤 Nome: ${escapeMarkdown(displayName)}`,
-      `🎯 Perfil: ${escapeMarkdown(audienceLabels[audience] || audience)}`,
-      `❓ Pergunta:`,
-      `${escapeMarkdown(question.trim())}`,
+      `👤 Nome: ${escapeHtml(displayName)}`,
+      `🎯 Perfil: ${escapeHtml(audienceLabels[audience] || audience)}`,
+      "❓ Pergunta:",
+      escapeHtml(question.trim()),
     ].join("\n");
 
     const res = await fetch(
@@ -67,7 +70,7 @@ export async function POST(req: Request) {
         body: JSON.stringify({
           chat_id: chatId,
           text,
-          parse_mode: "Markdown",
+          parse_mode: "HTML",
         }),
       }
     );

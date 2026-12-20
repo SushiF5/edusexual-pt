@@ -8,23 +8,22 @@ import { useFocusTrap } from "@/lib/useFocusTrap";
 import TabSkeleton from "@/components/TabSkeleton";
 import { Audience, TabId, BookmarkItem } from "@/types";
 import { PodcastProvider, usePodcast } from "@/contexts/PodcastContext";
-import { DoubtsProvider, useDoubts } from "@/contexts/DoubtsContext";
+import { DoubtsProvider } from "@/contexts/DoubtsContext";
 import HomeTab from "@/components/HomeTab";
 import HeaderNav from "@/components/HeaderNav";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import BookmarksModal from "@/components/BookmarksModal";
 import { useKeyboardShortcuts } from "@/lib/useKeyboardShortcuts";
+import type { SubToolId } from "@/components/ToolsTab";
 
-const QuizTab = dynamic(() => import("@/components/QuizTab"), { ssr: false, loading: () => <TabSkeleton /> });
-const FaqTab = dynamic(() => import("@/components/FaqTab"), { ssr: false, loading: () => <TabSkeleton /> });
-const DoubtsTab = dynamic(() => import("@/components/DoubtsTab"), { ssr: false, loading: () => <TabSkeleton /> });
 const PodcastTab = dynamic(() => import("@/components/PodcastTab"), { ssr: false, loading: () => <TabSkeleton /> });
 const ResourcesTab = dynamic(() => import("@/components/ResourcesTab"), { ssr: false, loading: () => <TabSkeleton /> });
 const ToolsTab = dynamic(() => import("@/components/ToolsTab"), { ssr: false, loading: () => <TabSkeleton /> });
-const GlossaryTab = dynamic(() => import("@/components/GlossaryTab"), { ssr: false, loading: () => <TabSkeleton /> });
 const RightsTab = dynamic(() => import("@/components/RightsTab"), { ssr: false, loading: () => <TabSkeleton /> });
 // A pesquisa agrega todo o conteúdo; só é descarregada quando o modal é aberto.
 const GlobalSearchModal = dynamic(() => import("@/components/GlobalSearchModal"), { ssr: false });
+
+const VALID_TABS: TabId[] = ["home", "podcast", "ferramentas", "recursos", "glossario", "faq", "quiz", "direitos", "duvidas"];
 
 interface AudienceSelectorProps {
   show: boolean;
@@ -34,8 +33,9 @@ interface AudienceSelectorProps {
 
 interface TabContentProps {
   activeTab: TabId;
+  subTab?: string;
   audience: Audience;
-  setActiveTab: (tab: TabId) => void;
+  onNavigate: (tab: TabId, sub?: string) => void;
   onBookmark: (item: BookmarkItem) => void;
   isBookmarked: (id: string) => boolean;
 }
@@ -77,13 +77,12 @@ function AudienceSelector({ show, onSelect, t }: AudienceSelectorProps) {
   );
 }
 
-function TabContent({ activeTab, audience, setActiveTab, onBookmark, isBookmarked }: TabContentProps) {
+function TabContent({ activeTab, subTab, audience, onNavigate, onBookmark, isBookmarked }: TabContentProps) {
   const podcastCtx = usePodcast();
-  const doubtsCtx = useDoubts();
 
   switch (activeTab) {
     case "home":
-      return <HomeTab audience={audience} setActiveTab={setActiveTab} />;
+      return <HomeTab audience={audience} setActiveTab={(t) => onNavigate(t)} onNavigate={onNavigate} />;
     case "podcast":
       return (
         <PodcastTab
@@ -95,18 +94,27 @@ function TabContent({ activeTab, audience, setActiveTab, onBookmark, isBookmarke
           setPlayingEpisode={podcastCtx.setPlayingEpisode}
         />
       );
-    case "ferramentas":
-      return <ToolsTab audience={audience} onBookmark={onBookmark} isBookmarked={isBookmarked} initialSubTool="comparator" />;
-    case "recursos":
-      return <ResourcesTab audience={audience} onBookmark={onBookmark} isBookmarked={isBookmarked} initialSubTab="guias" />;
+    case "ferramentas": {
+      const validTools: SubToolId[] = ["comparator", "mythbuster", "quiz", "consent", "stis", "cycle", "steps"];
+      const initial = validTools.includes(subTab as SubToolId) ? (subTab as SubToolId) : "comparator";
+      return <ToolsTab audience={audience} onBookmark={onBookmark} isBookmarked={isBookmarked} initialSubTool={initial} />;
+    }
+    case "recursos": {
+      const validRes = ["guias", "glossario", "faq", "portugal"] as const;
+      const initial = validRes.includes(subTab as (typeof validRes)[number]) ? (subTab as (typeof validRes)[number]) : "guias";
+      return <ResourcesTab audience={audience} onBookmark={onBookmark} isBookmarked={isBookmarked} initialSubTab={initial} />;
+    }
     case "glossario":
       return <ResourcesTab audience={audience} onBookmark={onBookmark} isBookmarked={isBookmarked} initialSubTab="glossario" />;
     case "faq":
       return <ResourcesTab audience={audience} onBookmark={onBookmark} isBookmarked={isBookmarked} initialSubTab="faq" />;
     case "quiz":
       return <ToolsTab audience={audience} onBookmark={onBookmark} isBookmarked={isBookmarked} initialSubTool="quiz" />;
-    case "direitos":
-      return <RightsTab audience={audience} onBookmark={onBookmark} isBookmarked={isBookmarked} initialSection="helplines" />;
+    case "direitos": {
+      const validRights = ["helplines", "rights", "duvidas"] as const;
+      const initial = validRights.includes(subTab as (typeof validRights)[number]) ? (subTab as (typeof validRights)[number]) : "helplines";
+      return <RightsTab audience={audience} onBookmark={onBookmark} isBookmarked={isBookmarked} initialSection={initial} />;
+    }
     case "duvidas":
       return <RightsTab audience={audience} onBookmark={onBookmark} isBookmarked={isBookmarked} initialSection="duvidas" />;
   }
@@ -114,7 +122,8 @@ function TabContent({ activeTab, audience, setActiveTab, onBookmark, isBookmarke
 
 export default function Home() {
   const { locale, setLocale, t } = useI18n();
-  const [activeTab, setActiveTab] = useState<TabId>("home");
+  const [activeTab, setActiveTabState] = useState<TabId>("home");
+  const [subTab, setSubTab] = useState<string | undefined>(undefined);
   const [audience, setAudienceState] = useState<Audience>("jovens");
   const [showAudienceSelector, setShowAudienceSelector] = useState(true);
   const [darkMode, setDarkMode] = useState(false);
@@ -123,6 +132,19 @@ export default function Home() {
   const [bookmarks, setBookmarks] = useState<BookmarkItem[]>([]);
   const [bookmarksModalOpen, setBookmarksModalOpen] = useState(false);
   const [searchModalOpen, setSearchModalOpen] = useState(false);
+
+  const navigate = (tab: TabId, nextSubTab?: string) => {
+    setActiveTabState(tab);
+    setSubTab(nextSubTab);
+    if (typeof window !== "undefined") {
+      const targetHash = tab === "home" ? "" : nextSubTab ? `#${tab}/${nextSubTab}` : `#${tab}`;
+      if (window.location.hash !== targetHash) {
+        window.history.pushState(null, "", targetHash || window.location.pathname + window.location.search);
+      }
+    }
+  };
+
+  const setActiveTab = (tab: TabId) => navigate(tab);
 
   const { helpOpen, setHelpOpen } = useKeyboardShortcuts({
     activeTab,
@@ -133,6 +155,29 @@ export default function Home() {
   });
 
   const shortcutsDialogRef = useFocusTrap(helpOpen);
+
+  useEffect(() => {
+    const syncFromHash = () => {
+      const raw = window.location.hash.replace(/^#/, "");
+      if (!raw) {
+        setActiveTabState("home");
+        setSubTab(undefined);
+        return;
+      }
+      const [tabPart, subPart] = raw.split("/");
+      if (VALID_TABS.includes(tabPart as TabId)) {
+        setActiveTabState(tabPart as TabId);
+        setSubTab(subPart || undefined);
+      }
+    };
+    syncFromHash();
+    window.addEventListener("hashchange", syncFromHash);
+    window.addEventListener("popstate", syncFromHash);
+    return () => {
+      window.removeEventListener("hashchange", syncFromHash);
+      window.removeEventListener("popstate", syncFromHash);
+    };
+  }, []);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -255,7 +300,7 @@ export default function Home() {
             <GlobalSearchModal
               isOpen={searchModalOpen}
               onClose={() => setSearchModalOpen(false)}
-              onNavigateTab={setActiveTab}
+              onNavigateTab={navigate}
             />
           )}
 
@@ -297,8 +342,9 @@ export default function Home() {
               <Suspense fallback={<TabSkeleton />}>
                 <TabContent
                   activeTab={activeTab}
+                  subTab={subTab}
                   audience={audience}
-                  setActiveTab={setActiveTab}
+                  onNavigate={navigate}
                   onBookmark={toggleBookmark}
                   isBookmarked={isBookmarked}
                 />
@@ -323,8 +369,8 @@ export default function Home() {
                     <li><button onClick={() => setActiveTab("direitos")} className="hover:text-white transition">{t.tabRights || "Linhas & Direitos"}</button></li>
                   </ul>
                 </nav>
-                <nav aria-label="Conteúdos e Interação">
-                  <h4 className="font-heading font-bold text-lg mb-3">Explorar</h4>
+                <nav aria-label={t.exploreTopics}>
+                  <h4 className="font-heading font-bold text-lg mb-3">{t.exploreTopics}</h4>
                   <ul className="space-y-1.5 text-sm text-gray-300">
                     <li><button onClick={() => setActiveTab("recursos")} className="hover:text-white transition">{t.tabResources || t.resourcesTitle}</button></li>
                     <li><button onClick={() => setActiveTab("quiz")} className="hover:text-white transition">{t.tabQuiz || "Quiz"}</button></li>

@@ -232,13 +232,13 @@
 ## RECURSOS EM PORTUGAL — já referenciados nos artigos
 
 ### Linhas de Apoio (mencionadas no content.ts)
-- [x] APAV: 800 200 2200
+- [x] APAV: 116 006
 - [x] SOS Criança / Linha Criança: 116 111
-- [x] Linha de Apoio à Mulher Vítima de Violência: 800 200 219
-- [x] SNS 24: 808 200 204
+- [x] Linha de Apoio à Mulher Vítima de Violência: 800 202 148
+- [x] SNS 24: 808 24 24 24
 - [x] Linha Saúde Sexual: DGS
 - [x] Linha do Arco-Íris (LGBTQI+)
-- [x] Voz de Apoio: 21 354 4090
+- [x] Voz de Apoio: 225 50 60 70
  - [x] Linha de Emergência Social: 144
 
 ### Instituições (mencionadas no content.ts)

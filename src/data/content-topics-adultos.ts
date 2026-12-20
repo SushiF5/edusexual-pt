@@ -311,7 +311,7 @@ Passos a seguir:
 4. Contacte as autoridades:
    - PSP ou GNR (emergência: 112)
    - CPCJ (Comissão de Proteção de Crianças e Jovens)
-   - APAV: 800 200 2200 (gratuito)
+   - APAV: 116 006 (gratuito)
    - SOS Criança: 116 111
 5. Procure apoio médico: Leve a criança ao hospital para avaliação.
 
@@ -371,10 +371,10 @@ Como ensinar:
         content: `Se precisa de ajuda ou informação, existem recursos gratuitos em Portugal:
 
 Linhas de Apoio (gratuitas e anónimas):
-- APAV (Apoio à Vítima): 800 200 2200
+- APAV (Apoio à Vítima): 116 006
 - SOS Criança: 116 111
 - Linha Emergência Social: 144
-- Linha de Apoio à Mulher Vítima de Violência: 800 200 219
+- Linha de Apoio à Mulher Vítima de Violência: 800 202 148
 - Emergência: 112
 
 Instituições:

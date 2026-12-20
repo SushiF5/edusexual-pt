@@ -22,7 +22,7 @@ export const guides: Guide[] = [
       },
       {
         heading: "Recursos em Portugal",
-        body: "— APF (apf.pt): Consultas de planeamento familiar, materiais pedagógicos.\n— DGE (dge.mec.pt): Guias curriculares para educação sexual nas escolas.\n— DGS (dgs.pt): Informação de saúde sexual.\n— Portal da Saúde (sns.gov.pt): Informação do Ministério da Saúde.\n— Recursos da OMS (who.int): Recursos educativos sobre saúde sexual.\n— Linha Criança: 116 111 (grátis).\n— APAV: 800 200 2200 (apoio vítimas)."
+        body: "— APF (apf.pt): Consultas de planeamento familiar, materiais pedagógicos.\n— DGE (dge.mec.pt): Guias curriculares para educação sexual nas escolas.\n— DGS (dgs.pt): Informação de saúde sexual.\n— Portal da Saúde (sns.gov.pt): Informação do Ministério da Saúde.\n— Recursos da OMS (who.int): Recursos educativos sobre saúde sexual.\n— Linha Criança: 116 111 (grátis).\n— APAV: 116 006 (apoio vítimas)."
       }
     ]
   },
@@ -72,7 +72,7 @@ export const guides: Guide[] = [
       },
       {
         heading: "Linhas de apoio",
-        body: "— SNS 24: 808 200 204 (saúde).\n— APF: Consultas de planeamento familiar grátis.\n— Linha do Arco-Íris: apoio LGBTQI+.\n— APAV: 800 200 2200 (apoio vítimas de crime).\n— Voz de Apoio: 21 354 4090."
+        body: "— SNS 24: 808 24 24 24 (saúde).\n— APF: Consultas de planeamento familiar grátis.\n— Linha do Arco-Íris: apoio LGBTQI+.\n— APAV: 116 006 (apoio vítimas de crime).\n— Voz de Apoio: 225 50 60 70."
       }
     ]
   },
@@ -97,7 +97,7 @@ export const guides: Guide[] = [
       },
       {
         heading: "Ligações importantes",
-        body: "— Linha Criança: 116 111 (grátis, pode ligar de qualquer telemóvel).\n— SOS Criança: 21 793 1629.\n— Emergência: 112.\n— Fala sempre com um adulto de confiança — pais, professores, ou liga para estas linhas."
+        body: "— Linha Criança: 116 111 (grátis, pode ligar de qualquer telemóvel).\n— SOS Criança: 116 111.\n— Emergência: 112.\n— Fala sempre com um adulto de confiança — pais, professores, ou liga para estas linhas."
       }
     ]
   }

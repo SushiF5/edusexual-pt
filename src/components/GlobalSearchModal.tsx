@@ -2,6 +2,7 @@
 
 import { useState, useMemo, useEffect, useRef } from "react";
 import { TabId } from "@/types";
+import { useFocusTrap } from "@/lib/useFocusTrap";
 import { topics, guides } from "@/data/content";
 import { frequentlyAskedQuestions } from "@/data/content-faq";
 import { contraceptiveMethods, ContraceptiveMethod } from "@/data/content-contraceptives";
@@ -17,13 +18,14 @@ interface SearchResult {
   snippet: string;
   category: string;
   tabTarget: TabId;
+  subTarget?: string;
   icon: string;
 }
 
 interface GlobalSearchModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onNavigateTab: (tab: TabId) => void;
+  onNavigateTab: (tab: TabId, subTarget?: string) => void;
 }
 
 export default function GlobalSearchModal({
@@ -33,6 +35,7 @@ export default function GlobalSearchModal({
 }: GlobalSearchModalProps) {
   const [query, setQuery] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
+  const dialogRef = useFocusTrap(isOpen);
 
   useEffect(() => {
     if (isOpen) {
@@ -42,7 +45,7 @@ export default function GlobalSearchModal({
     }
   }, [isOpen]);
 
-  // ESC key triggers emergency quick exit
+  // ESC key closes the search modal
   useEffect(() => {
     if (!isOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -87,6 +90,7 @@ export default function GlobalSearchModal({
         snippet: `Eficácia: ${c.typicalEfficacy}% (${c.duration}). ${c.howItWorks.slice(0, 100)}...`,
         category: `Método Contracetivo (${c.categoryLabel})`,
         tabTarget: "ferramentas",
+        subTarget: "comparator",
         icon: c.icon,
       });
     });
@@ -99,6 +103,7 @@ export default function GlobalSearchModal({
         snippet: `Explicação: ${m.explanation.slice(0, 120)}...`,
         category: `Mito ou Facto (${m.categoryLabel})`,
         tabTarget: "ferramentas",
+        subTarget: "mythbuster",
         icon: "💡",
       });
     });
@@ -123,6 +128,7 @@ export default function GlobalSearchModal({
         snippet: h.description,
         category: "Linha de Apoio",
         tabTarget: "direitos",
+        subTarget: "helplines",
         icon: "📞",
       });
     });
@@ -134,6 +140,7 @@ export default function GlobalSearchModal({
         snippet: r.summary,
         category: "Direito no SNS",
         tabTarget: "direitos",
+        subTarget: "rights",
         icon: "⚖️",
       });
     });
@@ -146,6 +153,7 @@ export default function GlobalSearchModal({
         snippet: `Transmissão: ${s.transmission} | Tratamento: ${s.treatment.slice(0, 100)}...`,
         category: "Guia de ISTs",
         tabTarget: "ferramentas",
+        subTarget: "stis",
         icon: "🩺",
       });
     });
@@ -158,6 +166,7 @@ export default function GlobalSearchModal({
         snippet: f.explanation,
         category: "Consentimento & Relações",
         tabTarget: "ferramentas",
+        subTarget: "consent",
         icon: "🤝",
       });
     });
@@ -169,6 +178,7 @@ export default function GlobalSearchModal({
         snippet: fl.description,
         category: `Relações (${fl.type.toUpperCase()})`,
         tabTarget: "ferramentas",
+        subTarget: "consent",
         icon: fl.type === "green" ? "🟢" : fl.type === "yellow" ? "🟡" : "🔴",
       });
     });
@@ -215,12 +225,17 @@ export default function GlobalSearchModal({
   if (!isOpen) return null;
 
   const handleSelect = (item: SearchResult) => {
-    onNavigateTab(item.tabTarget);
+    if (item.subTarget) {
+      onNavigateTab(item.tabTarget, item.subTarget);
+    } else {
+      onNavigateTab(item.tabTarget);
+    }
     onClose();
   };
 
   return (
     <div
+      ref={dialogRef}
       className="fixed inset-0 z-[80] bg-black/60 backdrop-blur-md flex items-start justify-center p-4 pt-16 md:pt-24"
       onClick={onClose}
       role="dialog"

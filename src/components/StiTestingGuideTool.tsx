@@ -289,7 +289,15 @@ export default function StiTestingGuideTool({
             </p>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Pesquisar centro ou cidade..."
+              aria-label="Pesquisar centro de rastreio ou cidade"
+              className="p-2 px-3 rounded-xl text-xs border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 outline-none focus:border-primary"
+            />
             <label htmlFor="region-filter" className="sr-only">
               Filtrar por região
             </label>
@@ -309,6 +317,11 @@ export default function StiTestingGuideTool({
         </div>
 
         <div className="grid md:grid-cols-2 gap-4">
+          {filteredCentres.length === 0 && (
+            <div className="md:col-span-2 text-center py-8 text-sm text-gray-500 dark:text-gray-400 bg-white dark:bg-gray-800 rounded-3xl border border-gray-100 dark:border-gray-700">
+              Nenhum centro encontrado para os filtros atuais.
+            </div>
+          )}
           {filteredCentres.map((centre) => (
             <div
               key={centre.id}

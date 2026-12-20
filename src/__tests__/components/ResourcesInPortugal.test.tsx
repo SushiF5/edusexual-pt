@@ -64,17 +64,21 @@ describe("ResourcesInPortugal", () => {
 
   it("shows cost badges for helplines", () => {
     mount(<ResourcesInPortugal />);
+    const jovensHelplines = helplinesData.filter((h) => h.audience.includes("jovens"));
     const costBadges = screen.getAllByText("Gratuito");
-    expect(costBadges.length).toBeGreaterThan(0);
+    expect(costBadges.length).toBe(jovensHelplines.filter((h) => h.cost === "Gratuito").length);
     const localCostBadges = screen.getAllByText("Custo de chamada local");
-    expect(localCostBadges.length).toBe(2);
+    expect(localCostBadges.length).toBe(
+      jovensHelplines.filter((h) => h.cost === "Custo de chamada local").length
+    );
     expect(screen.getByText("Custo de chamada móvel nacional")).toBeInTheDocument();
   });
 
   it("shows anonymous badge for applicable helplines", () => {
     mount(<ResourcesInPortugal />);
     const anonBadges = screen.getAllByText("🔒 Anónimo");
-    expect(anonBadges.length).toBe(5);
+    const expectedAnon = helplinesData.filter((h) => h.audience.includes("jovens") && h.isAnonymous).length;
+    expect(anonBadges.length).toBe(expectedAnon);
   });
 
   it("shows website links for helplines that have them", () => {

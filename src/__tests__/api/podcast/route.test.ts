@@ -162,4 +162,27 @@ describe("Podcast API Route", () => {
     expect(data.episodes[0].duration).toBe("");
     expect(data.episodes[0].link).toBe("");
   });
+
+  it("decodes HTML entities in titles and descriptions", async () => {
+    const entitiesRSS = `<?xml version="1.0" encoding="UTF-8"?>
+    <rss version="2.0"><channel>
+      <item>
+        <title>Dúvidas &amp; Respostas &#39;Reais&#39;</title>
+        <description><![CDATA[<p>Saúde &amp; direitos</p>]]></description>
+        <enclosure type="audio/mpeg" url="https://example.com/ent.mp3"/>
+      </item>
+    </channel></rss>`;
+
+    global.fetch = jest.fn().mockResolvedValue({
+      ok: true,
+      text: () => Promise.resolve(entitiesRSS),
+    });
+
+    const response = await GET();
+    const data = await response.json();
+
+    expect(data.episodes[0].title).toBe("Dúvidas & Respostas 'Reais'");
+    expect(data.episodes[0].description).toBe("Saúde & direitos");
+    expect(data.episodes[0].audioUrl).toBe("https://example.com/ent.mp3");
+  });
 });

@@ -55,4 +55,31 @@ describe("/api/telegram", () => {
     const res = await POST(req);
     expect(res.status).toBe(503);
   });
+
+  it("should send HTML formatted and escaped message to Telegram", async () => {
+    const originalFetch = global.fetch;
+    const mockFetch = jest.fn().mockResolvedValue({ ok: true, text: () => Promise.resolve("") });
+    global.fetch = mockFetch as unknown as typeof fetch;
+
+    try {
+      const req = {
+        json: jest.fn().mockResolvedValue({
+          name: "Ana <test>",
+          question: "Como funciona? 1 < 2 & 3 > 2.",
+          audience: "jovens",
+        }),
+      } as unknown as Request;
+
+      const res = await POST(req);
+      expect(res.status).toBe(200);
+      expect(mockFetch).toHaveBeenCalledTimes(1);
+      const payload = JSON.parse(mockFetch.mock.calls[0][1].body);
+      expect(payload.parse_mode).toBe("HTML");
+      expect(payload.text).toContain("Ana &lt;test&gt;");
+      expect(payload.text).toContain("Como funciona? 1 &lt; 2 &amp; 3 &gt; 2.");
+      expect(payload.text).not.toContain("\\.");
+    } finally {
+      global.fetch = originalFetch;
+    }
+  });
 });

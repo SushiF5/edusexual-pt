@@ -5,7 +5,6 @@ import {
   CONSENT_FRIES,
   RELATIONSHIP_FLAGS,
   COMMUNICATION_SCRIPTS,
-  FlagItem,
 } from "@/data/content-relationships-consent";
 import { BookmarkItem } from "@/types";
 

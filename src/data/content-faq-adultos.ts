@@ -29,7 +29,7 @@ export const faqsAdultos: FAQEntry[] = [
     id: "faq-tocada",
     audience: ["adultos"],
     question: "O que fazer se a criança diz que foi tocada?",
-    answer: "Ouça sem interromper, acredite na criança, não a culpe. Diga 'Obrigado por me contares' e 'Não foi culpa tua.' Contacte as autoridades (PSP/GNR), a CPCJ ou a APAV (800 200 2200). Não lave a criança ou as roupas — pode destruir provas. Não confronte o alegado agressor."
+    answer: "Ouça sem interromper, acredite na criança, não a culpe. Diga 'Obrigado por me contares' e 'Não foi culpa tua.' Contacte as autoridades (PSP/GNR), a CPCJ ou a APAV (116 006). Não lave a criança ou as roupas — pode destruir provas. Não confronte o alegado agressor."
   }
 ];
 

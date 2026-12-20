@@ -32,6 +32,13 @@ export function I18nProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     let cancelled = false;
+    const langMap: Record<Locale, string> = {
+      pt: "pt-PT",
+      en: "en-GB",
+      es: "es-ES",
+    };
+    document.documentElement.lang = langMap[locale] || "pt-PT";
+
     const result = loadTranslations(locale);
     if (result instanceof Promise) {
       result.then((dict) => {

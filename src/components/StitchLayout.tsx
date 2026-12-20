@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 
 interface StitchLayoutProps {
   htmlUrl: string;
@@ -34,6 +34,7 @@ export default function StitchLayout({ htmlUrl, onClose }: StitchLayoutProps) {
         )}
         <iframe 
           src={htmlUrl} 
+          sandbox="allow-scripts allow-same-origin"
           className="w-full h-full border-none"
           onLoad={() => setLoading(false)}
           title="Stitch Layout"

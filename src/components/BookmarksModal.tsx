@@ -1,7 +1,9 @@
 "use client";
 
+import { useEffect } from "react";
 import { BookmarkItem, TabId } from "@/types";
 import { useI18n } from "@/i18n";
+import { useFocusTrap } from "@/lib/useFocusTrap";
 
 interface BookmarksModalProps {
   isOpen: boolean;
@@ -19,6 +21,18 @@ export default function BookmarksModal({
   onNavigateTab,
 }: BookmarksModalProps) {
   const { t } = useI18n();
+  const dialogRef = useFocusTrap(isOpen);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        onClose();
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
@@ -29,11 +43,12 @@ export default function BookmarksModal({
 
   return (
     <div
+      ref={dialogRef}
       className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
-      aria-label="Os teus favoritos"
+      aria-label={t.myBookmarks}
     >
       <div
         className="bg-white dark:bg-gray-800 rounded-3xl max-w-xl w-full p-6 md:p-8 shadow-2xl border border-gray-100 dark:border-gray-700 space-y-6 my-8 max-h-[85vh] flex flex-col"
@@ -41,7 +56,7 @@ export default function BookmarksModal({
       >
         <div className="flex items-center justify-between border-b border-gray-100 dark:border-gray-700 pb-4">
           <div className="flex items-center gap-2">
-            <span className="text-2xl">⭐</span>
+            <span className="text-2xl" aria-hidden="true">⭐</span>
             <h3 className="text-xl md:text-2xl font-heading font-bold text-gray-900 dark:text-white">
               {t.myBookmarks} ({bookmarks.length})
             </h3>
@@ -49,6 +64,7 @@ export default function BookmarksModal({
 
           <button
             onClick={onClose}
+            aria-label={t.shortcutClose}
             className="p-2 text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 text-lg"
           >
             ✕
@@ -73,9 +89,10 @@ export default function BookmarksModal({
                 key={item.id}
                 className="bg-gray-50 dark:bg-gray-700/40 p-4 rounded-2xl border border-gray-100 dark:border-gray-700 flex items-center justify-between gap-3 hover:border-primary/40 transition group"
               >
-                <div
+                <button
+                  type="button"
                   onClick={() => handleOpenItem(item)}
-                  className="flex-1 cursor-pointer"
+                  className="flex-1 text-left cursor-pointer"
                 >
                   <span className="text-[10px] font-bold uppercase tracking-wider text-primary dark:text-primary-light block">
                     {item.category || item.type}
@@ -83,7 +100,7 @@ export default function BookmarksModal({
                   <h4 className="text-sm font-bold text-gray-900 dark:text-white group-hover:text-primary transition line-clamp-2">
                     {item.title}
                   </h4>
-                </div>
+                </button>
 
                 <div className="flex items-center gap-1.5">
                   <button
@@ -111,7 +128,7 @@ export default function BookmarksModal({
             onClick={onClose}
             className="btn-primary text-xs py-2.5 px-6"
           >
-            Fechar
+            {t.shortcutClose}
           </button>
         </div>
       </div>

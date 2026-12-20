@@ -3,7 +3,7 @@ const MAX_ENTRIES = 10000;
 
 // Cleanup expired entries every 5 minutes
 if (typeof setInterval !== "undefined") {
-  setInterval(() => {
+  const timer = setInterval(() => {
     const now = Date.now();
     for (const [key, entry] of rateMap) {
       if (now > entry.resetAt) {
@@ -11,6 +11,9 @@ if (typeof setInterval !== "undefined") {
       }
     }
   }, 5 * 60 * 1000);
+  if (typeof timer === "object" && "unref" in timer && typeof timer.unref === "function") {
+    timer.unref();
+  }
 }
 
 export interface RateLimitResult {

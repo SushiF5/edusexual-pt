@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { guides } from "@/data/content";
-import { checkRateLimit } from "@/lib/rateLimit";
+import { checkRateLimitWithInfo } from "@/lib/rateLimit";
 import { headers } from "next/headers";
 import { Document, Page, Text, View, StyleSheet, pdf } from "@/lib/pdf";
 
@@ -39,8 +39,12 @@ function GuidePDF({ guide }: { guide: typeof guides[0] }) {
 
 export async function GET(request: NextRequest) {
   const ip = (await headers()).get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
-  if (!checkRateLimit(ip)) {
-    return NextResponse.json({ error: "Too many requests" }, { status: 429 });
+  const rl = checkRateLimitWithInfo(ip, 10, 60000);
+  if (!rl.allowed) {
+    return NextResponse.json(
+      { error: "Too many requests" },
+      { status: 429, headers: { "Retry-After": String(Math.ceil((rl.retryAfterMs || 60000) / 1000)) } }
+    );
   }
 
   const { searchParams } = new URL(request.url);
@@ -57,15 +61,21 @@ export async function GET(request: NextRequest) {
   }
 
   const safeFilename = guide.id.replace(/[^a-zA-Z0-9_-]/g, "");
+  const guideDoc = <GuidePDF guide={guide} />;
 
-  const pdfBlob = await pdf(<GuidePDF guide={guide} />).toBlob();
-  const pdfBytes = new Uint8Array(await pdfBlob.arrayBuffer());
+  try {
+    const pdfBlob = await pdf(guideDoc).toBlob();
+    const pdfBytes = new Uint8Array(await pdfBlob.arrayBuffer());
 
-  return new NextResponse(pdfBytes, {
-    headers: {
-      "Content-Type": "application/pdf",
-      "Content-Disposition": `attachment; filename="${safeFilename}.pdf"`,
-      "Content-Length": pdfBytes.byteLength.toString(),
-    },
-  });
+    return new NextResponse(pdfBytes, {
+      headers: {
+        "Content-Type": "application/pdf",
+        "Content-Disposition": `attachment; filename="${safeFilename}.pdf"`,
+        "Content-Length": pdfBytes.byteLength.toString(),
+      },
+    });
+  } catch (error) {
+    console.error("API Error generating PDF:", error);
+    return NextResponse.json({ error: "Failed to generate PDF" }, { status: 500 });
+  }
 }

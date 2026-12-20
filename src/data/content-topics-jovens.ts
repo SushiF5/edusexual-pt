@@ -667,7 +667,7 @@ Em Portugal, o Código Penal (art.º 163.º) pune quem constranger outra pessoa 
 
 Se foste vítima de qualquer forma de violência sexual, denuncia:
 - GNRC: 217 809 200
-- APAV: 800 200 2200 (gratuito)
+- APAV: 116 006 (gratuito)
 - Em caso de emergência: 112`
       },
     ]
@@ -1170,7 +1170,7 @@ O que fazer: Usar a pornografia como entretenimento é uma escolha pessoal, mas 
         category: "Ajuda",
         audioUrl: "/audio/MP3/linhas-apoio.mp3",
         content: `Se precisares de ajuda imediata, existem várias linhas gratuitas e anónimas:
-        - APAV (Apoio à Vítima): 800 200 2200
+        - APAV (Apoio à Vítima): 116 006
         - Linha Emergência Social: 144
         - SOS Criança: 116 111
         - Linha Saúde Sexual: Consulta o portal da DGS.`

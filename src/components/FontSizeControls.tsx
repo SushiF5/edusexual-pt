@@ -5,6 +5,12 @@ import { useI18n } from "@/i18n";
 
 export type FontSizeLevel = "sm" | "md" | "lg" | "xl";
 
+function applyFontSize(size: FontSizeLevel) {
+  const root = document.documentElement;
+  root.classList.remove("text-size-sm", "text-size-md", "text-size-lg", "text-size-xl");
+  root.classList.add(`text-size-${size}`);
+}
+
 export default function FontSizeControls() {
   const { t } = useI18n();
   const [fontSize, setFontSize] = useState<FontSizeLevel>("md");
@@ -14,16 +20,10 @@ export default function FontSizeControls() {
     // Load from local storage
     const saved = localStorage.getItem("edusexual_font_size") as FontSizeLevel | null;
     if (saved && ["sm", "md", "lg", "xl"].includes(saved)) {
-      setFontSize(saved);
       applyFontSize(saved);
+      queueMicrotask(() => setFontSize(saved));
     }
   }, []);
-
-  const applyFontSize = (size: FontSizeLevel) => {
-    const root = document.documentElement;
-    root.classList.remove("text-size-sm", "text-size-md", "text-size-lg", "text-size-xl");
-    root.classList.add(`text-size-${size}`);
-  };
 
   const handleSelectSize = (size: FontSizeLevel) => {
     setFontSize(size);

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useI18n } from "@/i18n/context";
 
 export default function Error({
@@ -25,9 +26,9 @@ export default function Error({
           <button onClick={reset} className="btn-primary">
             {t.tryAgain}
           </button>
-          <a href="/" className="btn-secondary">
+          <Link href="/" className="btn-secondary">
             {t.errorBack}
-          </a>
+          </Link>
         </div>
       </div>
     </div>

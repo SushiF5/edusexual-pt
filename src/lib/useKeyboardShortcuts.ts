@@ -93,7 +93,7 @@ export function useKeyboardShortcuts({
         }
         break;
     }
-  }, [activeTab, showAudienceSelector, helpOpen, setActiveTab, setShowAudienceSelector, setMobileMenuOpen]);
+  }, [showAudienceSelector, helpOpen, setActiveTab, setShowAudienceSelector, setMobileMenuOpen]);
 
   useEffect(() => {
     document.addEventListener("keydown", handleKeyDown);

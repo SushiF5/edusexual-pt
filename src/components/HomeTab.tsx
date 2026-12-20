@@ -18,15 +18,90 @@ const HERO_IMAGES: Record<Audience, string> = {
 interface HomeTabProps {
   audience: Audience;
   setActiveTab?: (tab: TabId) => void;
+  onNavigate?: (tab: TabId, subTab?: string) => void;
 }
 
-export default function HomeTab({ audience, setActiveTab }: HomeTabProps) {
+interface HeroSectionProps {
+  audience: Audience;
+  heroImage: string;
+  t: ReturnType<typeof useI18n>["t"];
+  setActiveTab?: (tab: TabId) => void;
+}
+
+function HeroSection({ audience, heroImage, t, setActiveTab }: HeroSectionProps) {
+  return (
+    <section aria-labelledby="hero-heading">
+      <div className="relative overflow-hidden rounded-[2rem] md:rounded-[3rem] bg-primary/5 dark:bg-primary/10 p-6 md:p-16 hero-gradient">
+        <div className="flex flex-col lg:flex-row items-center gap-8 md:gap-12">
+          <div className="flex-1 text-center lg:text-left z-10">
+            <div className="inline-block px-4 py-1 rounded-full bg-secondary/10 text-secondary font-bold text-sm mb-4 md:mb-6 uppercase tracking-widest">
+              {t.portalLabel}
+            </div>
+            <h2 id="hero-heading" className="text-3xl md:text-5xl lg:text-7xl font-heading font-bold text-primary mb-4 md:mb-6 leading-tight">
+              {audience === "criancas"
+                ? t.heroTitleCrianca
+                : audience === "adultos"
+                ? t.heroTitleAdulto
+                : t.heroTitleJovem}
+            </h2>
+            <p className="text-base md:text-xl text-gray-600 dark:text-gray-300 mb-6 md:mb-10 leading-relaxed max-w-xl mx-auto lg:mx-0">
+              {audience === "criancas"
+                ? t.heroDescCrianca
+                : audience === "adultos"
+                ? t.heroDescAdulto
+                : t.heroDescJovem}
+            </p>
+            {setActiveTab && (
+              <div className="flex flex-wrap justify-center lg:justify-start gap-3">
+                <button onClick={() => setActiveTab("ferramentas")} className="btn-primary shadow-lg">
+                  <span aria-hidden="true">⚡</span> {t.tabTools || "Ferramentas Interativas"}
+                </button>
+                <button onClick={() => setActiveTab("quiz")} className="btn-secondary">
+                  <span aria-hidden="true">🧠</span> {t.startQuiz}
+                </button>
+                <button
+                  onClick={() => setActiveTab("direitos")}
+                  className="px-5 py-2.5 rounded-full border-2 border-primary text-primary dark:text-primary-light font-bold hover:bg-primary/10 transition text-sm"
+                >
+                  <span aria-hidden="true">📞</span> {t.tabRights || "Linhas de Apoio"}
+                </button>
+              </div>
+            )}
+          </div>
+          <div className="flex-1 relative max-w-md lg:max-w-none">
+            <div className="absolute inset-0 bg-primary/10 blur-[100px] rounded-full" aria-hidden="true"></div>
+            <Image
+              src={heroImage}
+              alt=""
+              aria-hidden="true"
+              width={1024}
+              height={1024}
+              priority
+              sizes="(max-width: 768px) 100vw, 50vw"
+              className="relative z-10 rounded-3xl shadow-2xl animate-float w-full h-auto"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export default function HomeTab({ audience, setActiveTab, onNavigate }: HomeTabProps) {
   const { t } = useI18n();
   const [searchQuery, setSearchQuery] = useState("");
   const [topics, setTopics] = useState<Topic[]>([]);
   const [loading, setLoading] = useState(true);
 
   const heroImage = HERO_IMAGES[audience];
+
+  const navigate = (tab: TabId, subTab?: string) => {
+    if (onNavigate) {
+      onNavigate(tab, subTab);
+    } else if (setActiveTab) {
+      setActiveTab(tab);
+    }
+  };
 
   useEffect(() => {
     let cancelled = false;
@@ -53,54 +128,7 @@ export default function HomeTab({ audience, setActiveTab }: HomeTabProps) {
   if (loading) {
     return (
       <div className="space-y-12 md:space-y-16">
-        {/* Hero Section */}
-        <section aria-labelledby="hero-heading">
-          <div className="relative overflow-hidden rounded-[2rem] md:rounded-[3rem] bg-primary/5 dark:bg-primary/10 p-6 md:p-16 hero-gradient">
-            <div className="flex flex-col lg:flex-row items-center gap-8 md:gap-12">
-              <div className="flex-1 text-center lg:text-left z-10">
-                <div className="inline-block px-4 py-1 rounded-full bg-secondary/10 text-secondary font-bold text-sm mb-4 md:mb-6 uppercase tracking-widest">
-                  {t.portalLabel}
-                </div>
-                <h2 id="hero-heading" className="text-3xl md:text-5xl lg:text-7xl font-heading font-bold text-primary mb-4 md:mb-6 leading-tight">
-                  {audience === 'criancas' ? t.heroTitleCrianca :
-                  audience === 'adultos' ? t.heroTitleAdulto :
-                  t.heroTitleJovem}
-                </h2>
-                <p className="text-base md:text-xl text-gray-600 dark:text-gray-300 mb-6 md:mb-10 leading-relaxed max-w-xl mx-auto lg:mx-0">
-                  {audience === 'criancas' ? t.heroDescCrianca :
-                  audience === 'adultos' ? t.heroDescAdulto :
-                  t.heroDescJovem}
-                </p>
-                {setActiveTab && (
-                  <div className="flex flex-wrap justify-center lg:justify-start gap-3">
-                    <button onClick={() => setActiveTab("ferramentas")} className="btn-primary shadow-lg">
-                      ⚡ {t.tabTools || "Ferramentas Interativas"}
-                    </button>
-                    <button onClick={() => setActiveTab("quiz")} className="btn-secondary">
-                      🧠 {t.startQuiz}
-                    </button>
-                    <button onClick={() => setActiveTab("direitos")} className="px-5 py-2.5 rounded-full border-2 border-primary text-primary dark:text-primary-light font-bold hover:bg-primary/10 transition text-sm">
-                      📞 {t.tabRights || "Linhas de Apoio"}
-                    </button>
-                  </div>
-                )}
-              </div>
-              <div className="flex-1 relative max-w-md lg:max-w-none">
-                <div className="absolute inset-0 bg-primary/10 blur-[100px] rounded-full" aria-hidden="true"></div>
-                <Image
-                  src={heroImage}
-                  alt=""
-                  aria-hidden="true"
-                  width={1024}
-                  height={1024}
-                  priority
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  className="relative z-10 rounded-3xl shadow-2xl animate-float w-full h-auto"
-                />
-              </div>
-            </div>
-          </div>
-        </section>
+        <HeroSection audience={audience} heroImage={heroImage} t={t} setActiveTab={setActiveTab} />
 
         {/* Loading skeleton for topics */}
         <section aria-labelledby="topics-heading">
@@ -140,67 +168,20 @@ export default function HomeTab({ audience, setActiveTab }: HomeTabProps) {
 
   return (
     <div className="space-y-12 md:space-y-16">
-      {/* Hero Section */}
-      <section aria-labelledby="hero-heading">
-        <div className="relative overflow-hidden rounded-[2rem] md:rounded-[3rem] bg-primary/5 dark:bg-primary/10 p-6 md:p-16 hero-gradient">
-          <div className="flex flex-col lg:flex-row items-center gap-8 md:gap-12">
-            <div className="flex-1 text-center lg:text-left z-10">
-              <div className="inline-block px-4 py-1 rounded-full bg-secondary/10 text-secondary font-bold text-sm mb-4 md:mb-6 uppercase tracking-widest">
-                {t.portalLabel}
-              </div>
-              <h2 id="hero-heading" className="text-3xl md:text-5xl lg:text-7xl font-heading font-bold text-primary mb-4 md:mb-6 leading-tight">
-                {audience === 'criancas' ? t.heroTitleCrianca :
-                audience === 'adultos' ? t.heroTitleAdulto :
-                t.heroTitleJovem}
-              </h2>
-              <p className="text-base md:text-xl text-gray-600 dark:text-gray-300 mb-6 md:mb-10 leading-relaxed max-w-xl mx-auto lg:mx-0">
-                {audience === 'criancas' ? t.heroDescCrianca :
-                audience === 'adultos' ? t.heroDescAdulto :
-                t.heroDescJovem}
-              </p>
-              {setActiveTab && (
-                <div className="flex flex-wrap justify-center lg:justify-start gap-3">
-                  <button onClick={() => setActiveTab("ferramentas")} className="btn-primary shadow-lg">
-                    ⚡ {t.tabTools || "Ferramentas Interativas"}
-                  </button>
-                  <button onClick={() => setActiveTab("quiz")} className="btn-secondary">
-                    🧠 {t.startQuiz}
-                  </button>
-                  <button onClick={() => setActiveTab("direitos")} className="px-5 py-2.5 rounded-full border-2 border-primary text-primary dark:text-primary-light font-bold hover:bg-primary/10 transition text-sm">
-                    📞 {t.tabRights || "Linhas de Apoio"}
-                  </button>
-                </div>
-              )}
-            </div>
-            <div className="flex-1 relative max-w-md lg:max-w-none">
-              <div className="absolute inset-0 bg-primary/10 blur-[100px] rounded-full" aria-hidden="true"></div>
-              <Image
-                src={heroImage}
-                alt=""
-                aria-hidden="true"
-                width={1024}
-                height={1024}
-                priority
-                sizes="(max-width: 768px) 100vw, 50vw"
-                className="relative z-10 rounded-3xl shadow-2xl animate-float w-full h-auto"
-              />
-            </div>
-          </div>
-        </div>
-      </section>
+      <HeroSection audience={audience} heroImage={heroImage} t={t} setActiveTab={setActiveTab} />
 
       {/* Feature Highlights Grid */}
       {setActiveTab && (
         <section aria-label="Acessos Rápidos" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <button
-            onClick={() => setActiveTab("ferramentas")}
+            onClick={() => navigate("ferramentas", "comparator")}
             className="bg-white dark:bg-gray-800 p-5 rounded-3xl border border-gray-100 dark:border-gray-700 shadow-sm hover:shadow-md hover:border-primary/50 text-left transition group"
           >
-            <span className="text-3xl p-3 bg-primary/10 dark:bg-primary/20 rounded-2xl inline-block mb-3 group-hover:scale-110 transition-transform">
+            <span aria-hidden="true" className="text-3xl p-3 bg-primary/10 dark:bg-primary/20 rounded-2xl inline-block mb-3 group-hover:scale-110 transition-transform">
               ⚖️
             </span>
             <h3 className="font-heading font-bold text-gray-900 dark:text-white text-base">
-              Comparador Contracetivo
+              {t.toolComparator || "Comparador Contracetivo"}
             </h3>
             <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
               Eficácia, custos e métodos gratuitos no SNS.
@@ -208,14 +189,14 @@ export default function HomeTab({ audience, setActiveTab }: HomeTabProps) {
           </button>
 
           <button
-            onClick={() => setActiveTab("ferramentas")}
+            onClick={() => navigate("ferramentas", "mythbuster")}
             className="bg-white dark:bg-gray-800 p-5 rounded-3xl border border-gray-100 dark:border-gray-700 shadow-sm hover:shadow-md hover:border-secondary text-left transition group"
           >
-            <span className="text-3xl p-3 bg-secondary/10 dark:bg-secondary/20 rounded-2xl inline-block mb-3 group-hover:scale-110 transition-transform">
+            <span aria-hidden="true" className="text-3xl p-3 bg-secondary/10 dark:bg-secondary/20 rounded-2xl inline-block mb-3 group-hover:scale-110 transition-transform">
               💡
             </span>
             <h3 className="font-heading font-bold text-gray-900 dark:text-white text-base">
-              Mito ou Verdade?
+              {t.toolMythBuster || "Mito ou Verdade?"}
             </h3>
             <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
               Desmistifica crenças populares com factos.
@@ -223,14 +204,14 @@ export default function HomeTab({ audience, setActiveTab }: HomeTabProps) {
           </button>
 
           <button
-            onClick={() => setActiveTab("glossario")}
+            onClick={() => navigate("glossario")}
             className="bg-white dark:bg-gray-800 p-5 rounded-3xl border border-gray-100 dark:border-gray-700 shadow-sm hover:shadow-md hover:border-accent text-left transition group"
           >
-            <span className="text-3xl p-3 bg-accent/10 dark:bg-accent/20 rounded-2xl inline-block mb-3 group-hover:scale-110 transition-transform">
+            <span aria-hidden="true" className="text-3xl p-3 bg-accent/10 dark:bg-accent/20 rounded-2xl inline-block mb-3 group-hover:scale-110 transition-transform">
               📖
             </span>
             <h3 className="font-heading font-bold text-gray-900 dark:text-white text-base">
-              Glossário de A a Z
+              {t.tabGlossary || "Glossário de A a Z"}
             </h3>
             <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
               Dicionário claro sobre termos e conceitos.
@@ -238,10 +219,10 @@ export default function HomeTab({ audience, setActiveTab }: HomeTabProps) {
           </button>
 
           <button
-            onClick={() => setActiveTab("direitos")}
+            onClick={() => navigate("direitos", "helplines")}
             className="bg-white dark:bg-gray-800 p-5 rounded-3xl border border-gray-100 dark:border-gray-700 shadow-sm hover:shadow-md hover:border-rose-400 text-left transition group"
           >
-            <span className="text-3xl p-3 bg-rose-50 dark:bg-rose-950/40 rounded-2xl inline-block mb-3 group-hover:scale-110 transition-transform">
+            <span aria-hidden="true" className="text-3xl p-3 bg-rose-50 dark:bg-rose-950/40 rounded-2xl inline-block mb-3 group-hover:scale-110 transition-transform">
               📞
             </span>
             <h3 className="font-heading font-bold text-gray-900 dark:text-white text-base">

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useI18n } from "@/i18n/context";
 import { Audience } from "@/types";
+import { helplinesData } from "@/data/content-rights-helplines";
 
 interface DoubtsTabProps {
   audience: Audience;
@@ -127,29 +128,22 @@ export default function DoubtsTab({
         <h3 className="font-heading font-semibold text-primary mb-3">
           {audience === 'criancas' ? t.helplinesCrianca : audience === 'jovens' ? t.helplinesJovem : t.helplinesAdulto}
         </h3>
-        {audience === 'criancas' ? (
-          <ul className="space-y-2 text-sm text-gray-700 dark:text-gray-300">
-            <li>📞 <strong>Linha Criança</strong> — 116 111 (grátis)</li>
-            <li>📞 <strong>SOS Criança</strong> — 21 793 1629</li>
+        <ul className="space-y-2 text-sm text-gray-700 dark:text-gray-300">
+          {helplinesData
+            .filter((h) => h.audience.includes(audience))
+            .map((h) => (
+              <li key={h.id}>
+                📞 <strong>{h.name}</strong> —{" "}
+                <a href={`tel:${h.rawPhone}`} className="underline hover:text-primary">
+                  {h.phone}
+                </a>{" "}
+                ({h.cost.toLowerCase()})
+              </li>
+            ))}
+          {audience === "criancas" && (
             <li>💬 Podes falar com um professor ou adulto de confiança</li>
-          </ul>
-        ) : audience === 'jovens' ? (
-          <ul className="space-y-2 text-sm text-gray-700 dark:text-gray-300">
-            <li>📞 <strong>SNS 24</strong> — 808 200 204 (saúde)</li>
-            <li>📞 <strong>APF</strong> — Planeamento Familiar grátis</li>
-            <li>📞 <strong>Linha do Arco-Íris</strong> — apoio LGBTQI+</li>
-            <li>📞 <strong>APAV</strong> — 800 200 2200 (vítimas de crime)</li>
-            <li>📞 <strong>Voz de Apoio</strong> — 21 354 4090</li>
-          </ul>
-        ) : (
-          <ul className="space-y-2 text-sm text-gray-700 dark:text-gray-300">
-            <li>📞 <strong>APAV</strong> — 800 200 2200 (apoio vítimas)</li>
-            <li>📞 <strong>CPCJ</strong> — Comissão de Proteção de Crianças e Jovens</li>
-            <li>📞 <strong>APF</strong> — Consultas de Planeamento Familiar</li>
-            <li>📞 <strong>DGE</strong> — Educação Sexual nas Escolas</li>
-            <li>📞 <strong>Linha Criança</strong> — 116 111</li>
-          </ul>
-        )}
+          )}
+        </ul>
       </div>
     </div>
   );

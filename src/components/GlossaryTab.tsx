@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { glossaryTerms, GlossaryTerm } from "@/data/content-glossary";
+import { glossaryTerms } from "@/data/content-glossary";
 import { BookmarkItem } from "@/types";
 import { useI18n } from "@/i18n";
 

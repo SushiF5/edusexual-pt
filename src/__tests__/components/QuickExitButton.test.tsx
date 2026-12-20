@@ -21,7 +21,7 @@ describe("QuickExitButton", () => {
   });
 
   it("contains google.com redirect in onClick handler", () => {
-    const { container } = mount(<QuickExitButton />);
+    mount(<QuickExitButton />);
     const btn = screen.getByRole("button", { name: /saída rápida/i });
     expect(btn).toBeInTheDocument();
     expect(btn.tagName).toBe("BUTTON");
@@ -34,5 +34,20 @@ describe("QuickExitButton", () => {
     fireEvent.keyDown(window, { key: "Escape" });
     expect(spy).toHaveBeenCalled();
     window.removeEventListener("keydown", spy);
+  });
+
+  it("does not clear sessionStorage on single Escape while a dialog is open", () => {
+    window.sessionStorage.setItem("k", "v");
+    const dialog = document.createElement("div");
+    dialog.setAttribute("role", "dialog");
+    document.body.appendChild(dialog);
+    try {
+      mount(<QuickExitButton />);
+      fireEvent.keyDown(window, { key: "Escape" });
+      expect(window.sessionStorage.getItem("k")).toBe("v");
+    } finally {
+      dialog.remove();
+      window.sessionStorage.clear();
+    }
   });
 });

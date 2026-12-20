@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { useI18n } from "@/i18n/context";
 import { Episode } from "@/types";
 import AudioTranscriptModal from "@/components/AudioTranscriptModal";
@@ -22,27 +22,31 @@ export default function PodcastTab({
   const [fetchError, setFetchError] = useState(false);
   const [transcriptEpisode, setTranscriptEpisode] = useState<Episode | null>(null);
 
+  const loadEpisodes = useCallback(() => {
+    hasFetched.current = true;
+    setPodcastLoading(true);
+    setFetchError(false);
+    fetch("/api/podcast")
+      .then((r) => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return r.json();
+      })
+      .then((data) => {
+        if (data.episodes) setEpisodes(data.episodes);
+      })
+      .catch((e) => {
+        console.error("Failed to load podcast episodes:", e);
+        hasFetched.current = false;
+        setFetchError(true);
+      })
+      .finally(() => setPodcastLoading(false));
+  }, [setEpisodes, setPodcastLoading]);
+
   useEffect(() => {
     if (episodes.length === 0 && !hasFetched.current) {
-      hasFetched.current = true;
-      setPodcastLoading(true);
-      setFetchError(false);
-      fetch("/api/podcast")
-        .then((r) => {
-          if (!r.ok) throw new Error(`HTTP ${r.status}`);
-          return r.json();
-        })
-        .then((data) => {
-          if (data.episodes) setEpisodes(data.episodes);
-        })
-        .catch((e) => {
-          console.error("Failed to load podcast episodes:", e);
-          hasFetched.current = false;
-          setFetchError(true);
-        })
-        .finally(() => setPodcastLoading(false));
+      loadEpisodes();
     }
-  }, [episodes.length, setEpisodes, setPodcastLoading]);
+  }, [episodes.length, loadEpisodes]);
 
   return (
     <div className="max-w-4xl mx-auto space-y-8 md:space-y-12">
@@ -88,7 +92,7 @@ export default function PodcastTab({
           <div className="text-center py-12 text-gray-400">
             <p className="text-rose-600 dark:text-rose-400 font-medium mb-2">{t.podcastLoadError || "Erro ao carregar episódios."}</p>
             <button
-              onClick={() => { hasFetched.current = false; setPodcastLoading(true); }}
+              onClick={loadEpisodes}
               className="text-secondary hover:underline"
             >
               {t.retry || "Tentar novamente"}

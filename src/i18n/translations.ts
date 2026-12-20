@@ -189,6 +189,12 @@ export type TranslationKeys = {
   quizShareResult: string;
   quizResultCopied: string;
   politicaPrivacidade: string;
+  searchButton: string;
+  searchPortalAria: string;
+  brandTagline: string;
+  languageLabel: string;
+  textSizeLabel: string;
+  modifyProfile: string;
 };
 
 export type T = TranslationKeys;

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useEffect, useRef, useState, useCallback } from "react";
+import React, { useMemo, useEffect, useRef, useState, useCallback, useSyncExternalStore } from "react";
 
 export interface AudioPlayerProps {
   src: string;
@@ -31,6 +31,13 @@ function cleanTextForSpeech(text: string): string {
     .trim();
 }
 
+const noopSubscribe = () => () => {};
+const isSpeechSupported = () =>
+  typeof window !== "undefined" && "speechSynthesis" in window;
+const isObserverUnavailable = () =>
+  typeof IntersectionObserver === "undefined";
+const getServerFalse = () => false;
+
 const AudioPlayer: React.FC<AudioPlayerProps> = ({
   src,
   title,
@@ -38,19 +45,16 @@ const AudioPlayer: React.FC<AudioPlayerProps> = ({
   textToRead,
 }) => {
   const mimeType = useMemo(() => getMimeType(src), [src]);
-  const [speechSupported, setSpeechSupported] = useState(false);
+  const speechSupported = useSyncExternalStore(
+    noopSubscribe,
+    isSpeechSupported,
+    getServerFalse
+  );
   const [speechStatus, setSpeechStatus] = useState<"idle" | "playing" | "paused">("idle");
   const [audioError, setAudioError] = useState(false);
   const [playbackRate, setPlaybackRate] = useState<number>(1.0);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
-
-  // Check speech synthesis support
-  useEffect(() => {
-    if (typeof window !== "undefined" && "speechSynthesis" in window) {
-      setSpeechSupported(true);
-    }
-  }, []);
 
   // Cleanup speech synthesis on unmount
   useEffect(() => {
@@ -283,14 +287,16 @@ export const LazyAudioPlayer: React.FC<LazyAudioPlayerProps> = ({
   textToRead,
 }) => {
   const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
+  const [manuallyVisible, setVisible] = useState(false);
+  const observerUnavailable = useSyncExternalStore(
+    noopSubscribe,
+    isObserverUnavailable,
+    getServerFalse
+  );
+  const visible = manuallyVisible || observerUnavailable;
 
   useEffect(() => {
     if (visible) return;
-    if (typeof IntersectionObserver === "undefined") {
-      setVisible(true);
-      return;
-    }
     const el = ref.current;
     if (!el) return;
     const observer = new IntersectionObserver(

@@ -29,7 +29,7 @@ jest.mock("next/server", () => {
       json: () => Promise.resolve(body),
     }));
   }
-  return { NextResponse: MockNextResponse as any };
+  return { NextResponse: MockNextResponse };
 });
 
 jest.mock("next/headers", () => ({

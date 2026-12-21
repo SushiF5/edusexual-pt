@@ -98,7 +98,7 @@ jest.mock("@/data/topics-loader", () => ({
 async function waitForTopics(audience: Audience = "jovens") {
   const firstTopicTitle = audience === "criancas" ? "Teste Crianças" : audience === "adultos" ? "Guia para Pais e Educadores" : "Anatomia";
   await waitFor(() => {
-    expect(screen.getByText(firstTopicTitle)).toBeInTheDocument();
+    expect(screen.getAllByText(firstTopicTitle).length).toBeGreaterThan(0);
   }, { timeout: 2000 });
 }
 

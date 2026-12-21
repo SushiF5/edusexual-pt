@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import ContraceptiveComparator from "@/components/ContraceptiveComparator";
 import MythBusterGame from "@/components/MythBusterGame";
 import MenstrualCycleSim from "@/components/MenstrualCycleSim";
@@ -35,12 +35,12 @@ export default function ToolsTab({
 }: ToolsTabProps) {
   const { t } = useI18n();
   const [activeSubTool, setActiveSubTool] = useState<SubToolId>(initialSubTool);
+  const [prevInitialSubTool, setPrevInitialSubTool] = useState(initialSubTool);
 
-  useEffect(() => {
-    if (initialSubTool) {
-      setActiveSubTool(initialSubTool);
-    }
-  }, [initialSubTool]);
+  if (initialSubTool !== prevInitialSubTool) {
+    setPrevInitialSubTool(initialSubTool);
+    setActiveSubTool(initialSubTool);
+  }
 
   const subTools = [
     {

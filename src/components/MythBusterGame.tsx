@@ -20,7 +20,6 @@ export default function MythBusterGame({
   const [answeredCount, setAnsweredCount] = useState<number>(0);
   const [streak, setStreak] = useState<number>(0);
   const [maxStreak, setMaxStreak] = useState<number>(0);
-  const [history, setHistory] = useState<{ id: string; correct: boolean }[]>([]);
 
   const categories = [
     { id: "all", label: "Todos os Temas" },
@@ -52,8 +51,6 @@ export default function MythBusterGame({
     } else {
       setStreak(0);
     }
-
-    setHistory((prev) => [...prev, { id: currentMyth.id, correct: isCorrect }]);
   };
 
   const handleNext = () => {
@@ -67,7 +64,6 @@ export default function MythBusterGame({
     setScore(0);
     setAnsweredCount(0);
     setStreak(0);
-    setHistory([]);
   };
 
   if (!currentMyth) {

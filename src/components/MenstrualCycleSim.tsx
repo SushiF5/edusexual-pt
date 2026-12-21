@@ -12,7 +12,6 @@ export default function MenstrualCycleSim() {
   const fertileEnd = Math.min(cycleLength, ovulationDay + 1);
 
   let phaseName = "";
-  let phaseColor = "";
   let phaseDescription = "";
   let uterineEvent = "";
   let ovarianEvent = "";
@@ -23,7 +22,6 @@ export default function MenstrualCycleSim() {
 
   if (selectedDay >= 1 && selectedDay <= 5) {
     phaseName = "Fase Menstrual";
-    phaseColor = "from-rose-500 to-red-600";
     phaseDescription = "Descamação do endométrio devido à descida abrupta dos níveis de estrogénio e progesterona caso não tenha havido fecundação.";
     uterineEvent = "O útero liberta o endométrio (sangramento menstrual natural).";
     ovarianEvent = "Os ovários começam a maturar um novo grupo de folículos sob estímulo da FSH.";
@@ -33,7 +31,6 @@ export default function MenstrualCycleSim() {
     fertilityBadge = "bg-blue-100 text-blue-800 dark:bg-blue-950/50 dark:text-blue-300 dark:border dark:border-blue-800/40";
   } else if (selectedDay < fertileStart) {
     phaseName = "Fase Folicular (Pré-Ovulatória)";
-    phaseColor = "from-amber-400 to-orange-500";
     phaseDescription = "Fase de regeneração celular e crescimento do folículo dominante no ovário.";
     uterineEvent = "O endométrio começa a reconstruir-se e a aumentar de espessura.";
     ovarianEvent = "O folículo dominante cresce e liberta quantidades crescentes de estrogénio.";
@@ -43,7 +40,6 @@ export default function MenstrualCycleSim() {
     fertilityBadge = "bg-amber-100 text-amber-800 dark:bg-amber-950/50 dark:text-amber-300 dark:border dark:border-amber-800/40";
   } else if (selectedDay >= fertileStart && selectedDay <= fertileEnd) {
     phaseName = "Janela Fértil & Ovulação";
-    phaseColor = "from-emerald-500 to-teal-600";
     phaseDescription = "Momento de libertação do óvulo maduro e pico máximo de fertilidade no ciclo.";
     uterineEvent = "Endométrio atinge espessura e vascularização ideais para acolher uma gravidez.";
     ovarianEvent = `No Dia ~${ovulationDay}, o pico de LH desencadeia a rutura do folículo e a libertação do óvulo para a trompa de Falópio.`;
@@ -53,7 +49,6 @@ export default function MenstrualCycleSim() {
     fertilityBadge = "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border dark:border-emerald-800/40 font-bold";
   } else {
     phaseName = "Fase Lútea (Pós-Ovulatória)";
-    phaseColor = "from-indigo-500 to-purple-600";
     phaseDescription = "Preparação do corpo para uma possível nidação ou para o início de um novo ciclo caso não haja gravidez.";
     uterineEvent = "O endométrio torna-se secretor. Se não houver fecundação, começa a degenerar.";
     ovarianEvent = "O folículo vazio transforma-se no Corpo Amarelo (Corpo Lúteo), produzindo progesterona.";

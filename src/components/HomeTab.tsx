@@ -91,7 +91,8 @@ export default function HomeTab({ audience, setActiveTab, onNavigate }: HomeTabP
   const { t } = useI18n();
   const [searchQuery, setSearchQuery] = useState("");
   const [topics, setTopics] = useState<Topic[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loadedAudience, setLoadedAudience] = useState<Audience | null>(null);
+  const loading = loadedAudience !== audience;
 
   const heroImage = HERO_IMAGES[audience];
 
@@ -105,11 +106,10 @@ export default function HomeTab({ audience, setActiveTab, onNavigate }: HomeTabP
 
   useEffect(() => {
     let cancelled = false;
-    setLoading(true);
     loadTopicsByAudience(audience).then((loaded) => {
       if (!cancelled) {
         setTopics(loaded);
-        setLoading(false);
+        setLoadedAudience(audience);
       }
     });
     return () => { cancelled = true; };

@@ -204,14 +204,12 @@ it("renders comparison table with correct headers", () => {
 
   it("calls onBookmark when bookmark button clicked on first method", () => {
     render(<ContraceptiveComparator onBookmark={mockOnBookmark} isBookmarked={mockIsBookmarked} />);
-    const addBtns = screen.getAllByLabelText(/guardar nos favoritos/i);
     // First method (preservativo-externo) is already bookmarked, so the first "guardar nos favoritos" button is for the second method
     // Click the bookmark button for the first method by finding the card that contains "preservativo externo"
     const firstCard = screen.getByText(/preservativo externo/i).closest("div[class*='border']")!;
     const bookmarkBtn = firstCard.querySelector("button[aria-label='Guardar nos favoritos']") as HTMLButtonElement;
     if (!bookmarkBtn) {
       // If first is already bookmarked, find a method that isn't
-      const cards = screen.getAllByText(/preservativo externo/i);
       const secondCard = screen.getByText(/pílula contracetiva combinada/i).closest("div[class*='border']")!;
       const secondBookmarkBtn = secondCard.querySelector("button[aria-label='Guardar nos favoritos']") as HTMLButtonElement;
       fireEvent.click(secondBookmarkBtn!);
@@ -249,7 +247,7 @@ it("renders comparison table with correct headers", () => {
   });
 
   it("shows empty star when item is not bookmarked", () => {
-    const notBookmarked = jest.fn((id: string) => false);
+    const notBookmarked = jest.fn(() => false);
     render(<ContraceptiveComparator onBookmark={mockOnBookmark} isBookmarked={notBookmarked} />);
     const firstCard = screen.getByText(/preservativo externo/i).closest("div[class*='border']")!;
     const bookmarkBtn = firstCard.querySelector("button[aria-label='Guardar nos favoritos']") as HTMLButtonElement;

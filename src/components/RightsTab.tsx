@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { helplinesData, legalRightsData } from "@/data/content-rights-helplines";
 import { Audience, BookmarkItem } from "@/types";
 import { useI18n } from "@/i18n";
@@ -23,13 +23,13 @@ export default function RightsTab({
   const { t } = useI18n();
   const doubtsCtx = useDoubts();
   const [activeSection, setActiveSection] = useState<"helplines" | "rights" | "duvidas">(initialSection);
+  const [prevInitialSection, setPrevInitialSection] = useState(initialSection);
   const [searchQuery, setSearchQuery] = useState("");
 
-  useEffect(() => {
-    if (initialSection) {
-      setActiveSection(initialSection);
-    }
-  }, [initialSection]);
+  if (initialSection !== prevInitialSection) {
+    setPrevInitialSection(initialSection);
+    setActiveSection(initialSection);
+  }
 
   // Só mostra contactos relevantes para a audiência ativa (ex.: SOS Criança para
   // crianças/jovens, APAV e Rede ex aequo para jovens/adultos). Os banners de

@@ -27,8 +27,7 @@ import StepByStepGuides from "@/components/StepByStepGuides";
 import StitchLayout from "@/components/StitchLayout";
 import QuickExitButton from "@/components/QuickExitButton";
 import { translations } from "@/i18n/all-translations";
-import { Audience, TabId } from "@/types";
-import { Episode } from "@/types";
+import { Audience, Episode } from "@/types";
 
 const t = translations.pt;
 

@@ -21,13 +21,25 @@ describe("LazySection", () => {
     expect(screen.getByText("Topic content")).toBeInTheDocument();
   });
 
+  const setIntersectionObserver = (
+    mock: typeof IntersectionObserver | undefined
+  ) => {
+    Object.defineProperty(globalThis, "IntersectionObserver", {
+      configurable: true,
+      writable: true,
+      value: mock,
+    });
+  };
+
   it("renders skeleton placeholder when IntersectionObserver is available", () => {
     const mockObserver = {
       observe: jest.fn(),
       disconnect: jest.fn(),
     };
-    const originalIO = (globalThis as any).IntersectionObserver;
-    (globalThis as any).IntersectionObserver = jest.fn(() => mockObserver);
+    const originalIO = globalThis.IntersectionObserver;
+    setIntersectionObserver(
+      jest.fn(() => mockObserver) as unknown as typeof IntersectionObserver
+    );
 
     render(
       <LazySection title="Test Topic">
@@ -38,20 +50,22 @@ describe("LazySection", () => {
     expect(screen.queryByTestId("child")).not.toBeInTheDocument();
     expect(screen.getByRole("status", { name: /a carregar tópico…: test topic/i })).toBeInTheDocument();
 
-    (globalThis as any).IntersectionObserver = originalIO;
+    setIntersectionObserver(originalIO);
   });
 
   it("renders children after intersection is triggered", () => {
-    let intersectCallback: (entries: any[]) => void = () => {};
+    let intersectCallback: (entries: Array<{ isIntersecting: boolean }>) => void = () => {};
     const mockObserver = {
       observe: jest.fn(),
       disconnect: jest.fn(),
     };
-    const originalIO = (globalThis as any).IntersectionObserver;
-    (globalThis as any).IntersectionObserver = jest.fn((cb: any) => {
-      intersectCallback = cb;
-      return mockObserver;
-    });
+    const originalIO = globalThis.IntersectionObserver;
+    setIntersectionObserver(
+      jest.fn((cb: (entries: Array<{ isIntersecting: boolean }>) => void) => {
+        intersectCallback = cb;
+        return mockObserver;
+      }) as unknown as typeof IntersectionObserver
+    );
 
     render(
       <LazySection title="Test Topic">
@@ -68,7 +82,7 @@ describe("LazySection", () => {
     expect(screen.getByTestId("child")).toBeInTheDocument();
     expect(screen.queryByRole("status")).not.toBeInTheDocument();
 
-    (globalThis as any).IntersectionObserver = originalIO;
+    setIntersectionObserver(originalIO);
   });
 
   it("uses loadingTopic label when title is not provided", () => {
@@ -76,8 +90,10 @@ describe("LazySection", () => {
       observe: jest.fn(),
       disconnect: jest.fn(),
     };
-    const originalIO = (globalThis as any).IntersectionObserver;
-    (globalThis as any).IntersectionObserver = jest.fn(() => mockObserver);
+    const originalIO = globalThis.IntersectionObserver;
+    setIntersectionObserver(
+      jest.fn(() => mockObserver) as unknown as typeof IntersectionObserver
+    );
 
     render(
       <LazySection>
@@ -87,6 +103,6 @@ describe("LazySection", () => {
 
     expect(screen.getByRole("status", { name: /a carregar tópico…/i })).toBeInTheDocument();
 
-    (globalThis as any).IntersectionObserver = originalIO;
+    setIntersectionObserver(originalIO);
   });
 });

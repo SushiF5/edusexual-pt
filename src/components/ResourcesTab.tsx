@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo } from "react";
 import { guides } from "@/data/content";
 import { useI18n } from "@/i18n/context";
 import { Audience, BookmarkItem } from "@/types";
@@ -23,13 +23,13 @@ export default function ResourcesTab({
 }: ResourcesTabProps) {
   const { t } = useI18n();
   const [activeSubTab, setActiveSubTab] = useState<"guias" | "glossario" | "faq" | "portugal">(initialSubTab);
+  const [prevInitialSubTab, setPrevInitialSubTab] = useState(initialSubTab);
   const [selectedGuide, setSelectedGuide] = useState<string | null>(null);
 
-  useEffect(() => {
-    if (initialSubTab) {
-      setActiveSubTab(initialSubTab);
-    }
-  }, [initialSubTab]);
+  if (initialSubTab !== prevInitialSubTab) {
+    setPrevInitialSubTab(initialSubTab);
+    setActiveSubTab(initialSubTab);
+  }
 
   const guide = useMemo(() => guides.find((g) => g.id === selectedGuide), [selectedGuide]);
   const filteredGuides = useMemo(

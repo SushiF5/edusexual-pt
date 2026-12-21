@@ -1,6 +1,13 @@
 "use client";
 
-import { createContext, useContext, useState, useEffect, ReactNode } from "react";
+import {
+  createContext,
+  useContext,
+  useState,
+  useEffect,
+  useSyncExternalStore,
+  ReactNode,
+} from "react";
 import { Locale, T, pt, loadTranslations } from "@/i18n/translations";
 
 interface I18nContextValue {
@@ -15,20 +22,34 @@ const I18nContext = createContext<I18nContextValue>({
   t: pt,
 });
 
-export function I18nProvider({ children }: { children: ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>("pt");
-  const [t, setT] = useState<T>(pt);
+const noopSubscribe = () => () => {};
 
-  useEffect(() => {
-    const saved = localStorage.getItem("edusexual-locale") as Locale | null;
-    if (saved && (saved === "pt" || saved === "en" || saved === "es")) {
-      setLocaleState(saved);
-    } else {
-      const nav = navigator.language.toLowerCase();
-      if (nav.startsWith("es")) setLocaleState("es");
-      else if (nav.startsWith("en")) setLocaleState("en");
-    }
-  }, []);
+function getClientLocaleSnapshot(): Locale {
+  const saved = localStorage.getItem("edusexual-locale");
+  if (saved === "pt" || saved === "en" || saved === "es") {
+    return saved;
+  }
+  const lang = navigator.language.toLowerCase();
+  if (lang.startsWith("es")) return "es";
+  if (lang.startsWith("en")) return "en";
+  return "pt";
+}
+
+function getServerLocaleSnapshot(): Locale {
+  return "pt";
+}
+
+export function I18nProvider({ children }: { children: ReactNode }) {
+  const detectedLocale = useSyncExternalStore(
+    noopSubscribe,
+    getClientLocaleSnapshot,
+    getServerLocaleSnapshot
+  );
+  const [overrideLocale, setOverrideLocale] = useState<Locale | null>(null);
+  const [loadedTranslations, setLoadedTranslations] = useState<
+    Partial<Record<Locale, T>>
+  >({ pt });
+  const locale = overrideLocale ?? detectedLocale;
 
   useEffect(() => {
     let cancelled = false;
@@ -42,10 +63,10 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     const result = loadTranslations(locale);
     if (result instanceof Promise) {
       result.then((dict) => {
-        if (!cancelled) setT(dict);
+        if (!cancelled) {
+          setLoadedTranslations((prev) => ({ ...prev, [locale]: dict }));
+        }
       });
-    } else if (!cancelled) {
-      setT(result);
     }
     return () => {
       cancelled = true;
@@ -53,9 +74,11 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   }, [locale]);
 
   const setLocale = (l: Locale) => {
-    setLocaleState(l);
+    setOverrideLocale(l);
     localStorage.setItem("edusexual-locale", l);
   };
+
+  const t = locale === "pt" ? pt : (loadedTranslations[locale] ?? pt);
 
   return (
     <I18nContext.Provider value={{ locale, setLocale, t }}>

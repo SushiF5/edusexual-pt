@@ -12,7 +12,6 @@ interface KeyboardShortcutsProps {
 }
 
 export function useKeyboardShortcuts({
-  activeTab,
   setActiveTab,
   showAudienceSelector,
   setShowAudienceSelector,

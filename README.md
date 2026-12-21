@@ -22,31 +22,43 @@ Um espaço seguro, anónimo e acessível para aprender sobre saúde sexual e rel
 | Funcionalidade | Descrição |
 |---|---|
 | 🎯 **Perfis de Audiência** | Conteúdo adaptado para **Crianças**, **Jovens** e **Adultos/Educadores** |
-| 📖 **Artigos Educativos** | Temas como anatomia, contracepção, IST, consentimento, identidade de género e mais |
-| 🧠 **Quiz Interativo** | Testa os teus conhecimentos com feedback imediato e explicações |
-| ❓ **FAQ** | Perguntas frequentes filtradas por perfil de audiência |
-| 💬 **Tira Dúvidas** | Envio anónimo de perguntas via Telegram |
-| 🎙️ **Podcast** | Integração com Spotify — episódios do "Descomplicando" com player integrado |
-| 📋 **Guias e Recursos** | Guias descarregáveis/imprimíveis por perfil |
-| 🌙 **Modo Escuro** | Toggle dark/light com persistência em localStorage |
-| ♿ **Acessibilidade** | WCAG 2.1 — focus-visible rings, aria-live, roles semânticos |
-| 📱 **Responsivo** | Menu hamburger, layouts adaptados a mobile e desktop |
+| 📖 **Artigos & Áudio** | Temas com leitura em áudio integrada e carregamento progressivo |
+| 🛠️ **Ferramentas Interativas** | Comparador de contracetivos, Mito ou Verdade, Quiz, Consentimento & Relações, Guia de Testes IST, Simulador do Ciclo Menstrual e Guias Passo a Passo |
+| 📚 **Recursos, Glossário & FAQ** | Guias descarregáveis em PDF, glossário pesquisável, perguntas frequentes e recursos em Portugal |
+| 📞 **Linhas & Direitos** | Contactos oficiais verificados em Portugal (SNS 24, Sexualidade em Linha, Linha Juventude, APAV, CIG, SOS Criança, Voz de Apoio) |
+| 💬 **Tira Dúvidas** | Envio anónimo de perguntas via Telegram (com escape HTML e rate limiting) |
+| 🎙️ **Podcast** | Integração RSS com player e transcrição do podcast "Descomplicando" |
+| 🔍 **Pesquisa Global & Favoritos** | Pesquisa rápida (`Ctrl/⌘ + K` ou `F`) e favoritos guardados localmente |
+| 🌐 **Multilingue & Acessibilidade** | PT / EN / ES, modo escuro, controlo de tamanho de texto, atalhos de teclado, botão de Saída Rápida (`Shift+Esc` ou duplo `Esc`) e conformidade WCAG 2.1 |
+| 📱 **PWA Pronto a Instalar** | Manifesto web completo com ícones PNG (`192×192`, `512×512`, maskable e `apple-touch-icon.png`) |
 
 ## 🎨 Design
 
-- **Primária:** `#2D5A5A` (verde escuro profissional)
-- **Secundária:** `#F4A261` (laranja acolhedor)
-- **Fundo:** `#FAFAF9` (creme claro)
-- **Accent:** `#E9C46A` (amarelo suave)
+- **Primária:** `#2D5A5A`
+- **Secundária:** `#F4A261`
+- **Fundo:** `#FDFBF7`
+- **Accent:** `#E9C46A`
 - **Tipografia:** Outfit (headings) + Source Sans 3 (body)
 
 ## 🛠️ Stack Técnica
 
-- **Framework:** Next.js 16 (App Router)
-- **Linguagem:** TypeScript
+- **Framework:** Next.js 16 (App Router) + React 19
+- **Linguagem:** TypeScript 5
 - **Estilo:** Tailwind CSS 3
-- **APIs internas:** Podcast RSS, Telegram Bot, Google Stitch SDK
+- **APIs internas:** `/api/podcast` (RSS), `/api/pdf` (`@react-pdf/renderer`), `/api/telegram` (Bot API), `/api/stitch/generate` (Google Stitch SDK)
+- **Qualidade:** ESLint 9, Jest 30 + jest-axe, Playwright E2E, GitHub Actions CI
 - **Deploy:** Vercel
+
+## ⚙️ Variáveis de Ambiente
+
+Copia `.env.example` para `.env.local` conforme as integrações que precisares:
+
+```env
+STITCH_API_KEY=
+STITCH_PROJECT_ID=
+TELEGRAM_BOT_TOKEN=
+TELEGRAM_CHAT_ID=
+```
 
 ## 🚀 Começar
 
@@ -58,11 +70,23 @@ cd edusexual-pt
 # Instalar dependências
 npm install
 
-# Executar em modo de desenvolvimento
+# Executar em desenvolvimento
 npm run dev
 ```
 
-O site estará disponível em **http://localhost:3000**
+O site estará disponível em **http://localhost:3000**.
+
+## ✅ Scripts Úteis
+
+```bash
+npm run dev          # Servidor de desenvolvimento
+npm run build        # Build de produção
+npm run typecheck    # Verificação TypeScript (tsc --noEmit)
+npm run lint:eslint  # Análise ESLint em src/
+npm test             # Testes unitários e de acessibilidade (Jest)
+npm run test:e2e     # Testes E2E (Playwright)
+npm run audit:bundle # Auditoria do bundle
+```
 
 ## 📁 Estrutura do Projeto
 
@@ -70,45 +94,35 @@ O site estará disponível em **http://localhost:3000**
 src/
 ├── app/
 │   ├── api/
+│   │   ├── pdf/            # Geração de guias em PDF
 │   │   ├── podcast/        # RSS feed do podcast
 │   │   ├── stitch/         # Geração de layouts com Stitch SDK
 │   │   └── telegram/       # Envio anónimo de perguntas
+│   ├── error.tsx           # Boundary de erro global
+│   ├── not-found.tsx       # Página 404
+│   ├── robots.ts           # robots.txt dinâmico
+│   ├── sitemap.ts          # sitemap.xml dinâmico
 │   ├── globals.css         # Estilos globais (Tailwind)
-│   ├── layout.tsx          # Layout raiz com SEO e dark mode
-│   └── page.tsx            # SPA principal com tabs
-├── components/
-│   └── StitchLayout.tsx    # Modal de layout gerado pelo Stitch
-├── data/
-│   ├── content.ts          # Artigos, quizzes, FAQ, guias
-│   └── content-backlog.md  # Conteúdo planeado
-└── lib/
-    └── stitch.ts           # Utilitários do Stitch SDK
+│   ├── layout.tsx          # Layout raiz, SEO, PWA e JSON-LD
+│   └── page.tsx            # Shell principal com navegação por hash
+├── components/             # Tabs, ferramentas interativas e modais acessíveis
+├── contexts/               # Contextos de Podcast e Dúvidas
+├── data/                   # Conteúdos estruturados (tópicos, FAQ, quizzes, linhas, ISTs, contracetivos)
+├── i18n/                   # Internacionalização (PT, EN, ES)
+├── lib/                    # Utilitários (rate limiting, focus trap, atalhos, contraste, PDF, Stitch)
+└── __tests__/              # 42 suítes de testes (472 testes)
 ```
-
-## 📚 Temas de Conteúdo
-
-1. Anatomia e Fisiologia
-2. Contracepção e Métodos Preventivos
-3. Infeções Sexualmente Transmissíveis (IST)
-4. Relações e Afetos
-5. Orientação Sexual e Identidade de Género
-6. Consentimento e Limites
-7. Gravidez e Planeamento Familiar
-8. Recursos e Linhas de Apoio em Portugal
 
 ## 🔒 Privacidade
 
-- **Sem registo** — não há contas, logins ou passwords
-- **100% anónimo** — o formulário de dúvidas não recolhe dados pessoais
-- **Informação validada** — baseada em fontes oficiais:
-  - [APF](https://apf.pt) — Associação para o Planeamento da Família
-  - [DGS](https://dgs.pt) — Direção-Geral da Saúde
-  - [DGE](https://dge.mec.pt) — Direção-Geral da Educação
-  - [OMS](https://who.int) — Organização Mundial de Saúde
+- **Sem registo** — não existem contas, logins ou passwords
+- **100% anónimo** — o formulário de dúvidas não recolhe dados pessoais obrigatórios e os favoritos ficam apenas no navegador (`localStorage`)
+- **Saída Rápida** — `Shift + Esc` (ou duplo toque em `Esc` sem modais abertos) limpa `sessionStorage` e redireciona imediatamente para um site neutro
+- **Fontes oficiais** — baseado em [APF](https://apf.pt), [DGS](https://dgs.pt), [SNS 24](https://sns24.gov.pt), [SNS](https://www.sns.gov.pt), [IPDJ](https://ipdj.gov.pt) e [OMS](https://who.int)
 
 ## ⚕️ Aviso
 
-Este site fornece informação educacional geral. Não substitui aconselhamento médico personalizado. Para questões de saúde, consulta um profissional de saúde.
+Este site fornece informação educacional geral e não substitui aconselhamento médico personalizado. Para questões de saúde, consulta um profissional de saúde.
 
 ## 📄 Licença
 

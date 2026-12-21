@@ -1,7 +1,11 @@
 "use client";
 
-import { useRef, useState, useEffect, ReactNode } from "react";
+import { useRef, useState, useEffect, useSyncExternalStore, ReactNode } from "react";
 import { useI18n } from "@/i18n/context";
+
+const noopSubscribe = () => () => {};
+const isObserverUnavailable = () => typeof IntersectionObserver === "undefined";
+const getServerObserverUnavailable = () => false;
 
 interface LazySectionProps {
   children: ReactNode;
@@ -14,20 +18,22 @@ export const LazySection: React.FC<LazySectionProps> = ({
 }) => {
   const { t } = useI18n();
   const ref = useRef<HTMLDivElement>(null);
-  const [loaded, setLoaded] = useState(false);
+  const [intersected, setIntersected] = useState(false);
+  const observerUnavailable = useSyncExternalStore(
+    noopSubscribe,
+    isObserverUnavailable,
+    getServerObserverUnavailable
+  );
+  const loaded = intersected || observerUnavailable;
 
   useEffect(() => {
     if (loaded) return;
-    if (typeof IntersectionObserver === "undefined") {
-      setLoaded(true);
-      return;
-    }
     const el = ref.current;
     if (!el) return;
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((e) => e.isIntersecting)) {
-          setLoaded(true);
+          setIntersected(true);
           observer.disconnect();
         }
       },

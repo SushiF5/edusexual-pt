@@ -191,21 +191,23 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
-    setDarkMode(document.documentElement.classList.contains("dark"));
-    const saved = localStorage.getItem("edusexual-audience");
-    if (saved && ["criancas", "jovens", "adultos"].includes(saved)) {
-      setAudienceState(saved as Audience);
-      setShowAudienceSelector(false);
-    }
-
-    try {
-      const savedBookmarks = localStorage.getItem("edusexual_bookmarks");
-      if (savedBookmarks) {
-        setBookmarks(JSON.parse(savedBookmarks));
+    queueMicrotask(() => {
+      setDarkMode(document.documentElement.classList.contains("dark"));
+      const saved = localStorage.getItem("edusexual-audience");
+      if (saved && ["criancas", "jovens", "adultos"].includes(saved)) {
+        setAudienceState(saved as Audience);
+        setShowAudienceSelector(false);
       }
-    } catch {
-      // ignore
-    }
+
+      try {
+        const savedBookmarks = localStorage.getItem("edusexual_bookmarks");
+        if (savedBookmarks) {
+          setBookmarks(JSON.parse(savedBookmarks));
+        }
+      } catch {
+        // ignore
+      }
+    });
 
     const onScroll = () => setShowScrollTop(window.scrollY > 500);
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -323,6 +325,7 @@ export default function Home() {
                   <div className="flex justify-between"><kbd className="bg-gray-100 dark:bg-gray-700 px-2 py-0.5 rounded font-mono">R</kbd><span>{t.shortcutResources}</span></div>
                   <div className="flex justify-between"><kbd className="bg-gray-100 dark:bg-gray-700 px-2 py-0.5 rounded font-mono">Q</kbd><span>{t.shortcutQuiz}</span></div>
                   <div className="flex justify-between"><kbd className="bg-gray-100 dark:bg-gray-700 px-2 py-0.5 rounded font-mono">F</kbd><span>{t.shortcutSearch}</span></div>
+                  <div className="flex justify-between"><kbd className="bg-gray-100 dark:bg-gray-700 px-2 py-0.5 rounded font-mono">Ctrl/⌘ + K</kbd><span>{t.searchButton}</span></div>
                   <div className="flex justify-between"><kbd className="bg-gray-100 dark:bg-gray-700 px-2 py-0.5 rounded font-mono">1-9</kbd><span>{t.shortcutNavigateTabs}</span></div>
                   <div className="flex justify-between"><kbd className="bg-gray-100 dark:bg-gray-700 px-2 py-0.5 rounded font-mono">?</kbd><span>{t.shortcutToggleHelp}</span></div>
                   <div className="flex justify-between"><kbd className="bg-gray-100 dark:bg-gray-700 px-2 py-0.5 rounded font-mono">Esc</kbd><span>{t.shortcutClose}</span></div>
@@ -356,11 +359,11 @@ export default function Home() {
             <div className="max-w-6xl mx-auto px-4 md:px-6">
               <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8 mb-8">
                 <div>
-                  <h4 className="font-heading font-bold text-lg mb-3">EduSexual PT</h4>
+                  <h3 className="font-heading font-bold text-lg mb-3">EduSexual PT</h3>
                   <p className="text-gray-300 text-sm leading-relaxed">{t.footerAbout}</p>
                 </div>
                 <nav aria-label={t.navigate}>
-                  <h4 className="font-heading font-bold text-lg mb-3">{t.navigate}</h4>
+                  <h3 className="font-heading font-bold text-lg mb-3">{t.navigate}</h3>
                   <ul className="space-y-1.5 text-sm text-gray-300">
                     <li><button onClick={() => setActiveTab("home")} className="hover:text-white transition">{t.home}</button></li>
                     <li><button onClick={() => setActiveTab("podcast")} className="hover:text-white transition">{t.tabPodcast || "Podcast"}</button></li>
@@ -370,7 +373,7 @@ export default function Home() {
                   </ul>
                 </nav>
                 <nav aria-label={t.exploreTopics}>
-                  <h4 className="font-heading font-bold text-lg mb-3">{t.exploreTopics}</h4>
+                  <h3 className="font-heading font-bold text-lg mb-3">{t.exploreTopics}</h3>
                   <ul className="space-y-1.5 text-sm text-gray-300">
                     <li><button onClick={() => setActiveTab("recursos")} className="hover:text-white transition">{t.tabResources || t.resourcesTitle}</button></li>
                     <li><button onClick={() => setActiveTab("quiz")} className="hover:text-white transition">{t.tabQuiz || "Quiz"}</button></li>
@@ -380,13 +383,13 @@ export default function Home() {
                   </ul>
                 </nav>
                 <div>
-                  <h4 className="font-heading font-bold text-lg mb-3">{t.officialSources}</h4>
+                  <h3 className="font-heading font-bold text-lg mb-3">{t.officialSources}</h3>
                   <ul className="space-y-1.5 text-sm text-gray-300">
                     <li><a href="https://apf.pt" target="_blank" rel="noopener noreferrer" className="hover:text-white transition">APF — Planeamento da Família</a></li>
                     <li><a href="https://dgs.pt" target="_blank" rel="noopener noreferrer" className="hover:text-white transition">DGS — Direção-Geral da Saúde</a></li>
                     <li><a href="https://sns24.gov.pt" target="_blank" rel="noopener noreferrer" className="hover:text-white transition">SNS 24 (808 24 24 24)</a></li>
                     <li><a href="https://ipdj.gov.pt" target="_blank" rel="noopener noreferrer" className="hover:text-white transition">IPDJ — Sexualidade em Linha</a></li>
-                    <li><a href="https://portaldasaude.pt" target="_blank" rel="noopener noreferrer" className="hover:text-white transition">Portal da Saúde — Ministério da Saúde</a></li>
+                    <li><a href="https://www.sns.gov.pt" target="_blank" rel="noopener noreferrer" className="hover:text-white transition">SNS — Serviço Nacional de Saúde</a></li>
                     <li><a href="https://who.int" target="_blank" rel="noopener noreferrer" className="hover:text-white transition">OMS — Organização Mundial de Saúde</a></li>
                   </ul>
                 </div>

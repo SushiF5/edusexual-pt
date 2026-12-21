@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Outfit, Source_Sans_3 } from "next/font/google";
 import "./globals.css";
 import { I18nProvider } from "@/i18n/context";
@@ -15,6 +15,12 @@ const sourceSans = Source_Sans_3({
   variable: "--font-source-sans",
   display: "swap",
 });
+
+export const viewport: Viewport = {
+  themeColor: "#2D5A5A",
+  width: "device-width",
+  initialScale: 1,
+};
 
 export const metadata: Metadata = {
   title: "EduSexual PT — Educação Sexual para Todas as Idades",
@@ -37,9 +43,18 @@ export const metadata: Metadata = {
   },
   robots: { index: true, follow: true },
   manifest: "/manifest.json",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "black-translucent",
+    title: "EduSexual PT",
+  },
   icons: {
-    icon: "/icon.svg",
-    apple: "/icon.svg",
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/pwa-192x192.png", sizes: "192x192", type: "image/png" },
+      { url: "/pwa-512x512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
 };
 
@@ -51,13 +66,8 @@ export default function RootLayout({
   return (
     <html lang="pt-PT" suppressHydrationWarning className={`${outfit.variable} ${sourceSans.variable}`}>
     <head>
-      <meta name="theme-color" content="#2D5A5A" />
-      <meta name="apple-mobile-web-app-capable" content="yes" />
-      <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-      <meta name="apple-mobile-web-app-title" content="EduSexual PT" />
       <meta name="mobile-web-app-capable" content="yes" />
       <meta name="format-detection" content="telephone=no" />
-      <link rel="manifest" href="/manifest.json" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

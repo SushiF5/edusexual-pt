@@ -65,7 +65,7 @@ describe("useFocusTrap", () => {
     const { result } = renderHook(() => useFocusTrap(true));
     
     act(() => {
-      (result.current as any).current = dialog;
+      (result.current as { current: HTMLElement | null }).current = dialog;
     });
 
     expect(document.activeElement).toBeDefined();

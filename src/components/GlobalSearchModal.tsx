@@ -34,14 +34,19 @@ export default function GlobalSearchModal({
   onNavigateTab,
 }: GlobalSearchModalProps) {
   const [query, setQuery] = useState("");
+  const [prevOpen, setPrevOpen] = useState(isOpen);
   const inputRef = useRef<HTMLInputElement>(null);
   const dialogRef = useFocusTrap(isOpen);
 
+  if (isOpen !== prevOpen) {
+    setPrevOpen(isOpen);
+    if (!isOpen) setQuery("");
+  }
+
   useEffect(() => {
     if (isOpen) {
-      setTimeout(() => inputRef.current?.focus(), 50);
-    } else {
-      setQuery("");
+      const timer = setTimeout(() => inputRef.current?.focus(), 50);
+      return () => clearTimeout(timer);
     }
   }, [isOpen]);
 

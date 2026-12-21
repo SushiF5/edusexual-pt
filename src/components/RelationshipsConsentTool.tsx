@@ -13,10 +13,8 @@ interface RelationshipsConsentToolProps {
   isBookmarked?: (id: string) => boolean;
 }
 
-export default function RelationshipsConsentTool({
-  onBookmark,
-  isBookmarked = () => false,
-}: RelationshipsConsentToolProps) {
+export default function RelationshipsConsentTool(_props: RelationshipsConsentToolProps) {
+  void _props;
   const [activeTab, setActiveTab] = useState<"fries" | "flags" | "scripts">("fries");
   const [selectedFlagFilter, setSelectedFlagFilter] = useState<"all" | "green" | "yellow" | "red">("all");
   const [selectedScriptCat, setSelectedScriptCat] = useState<string>("all");

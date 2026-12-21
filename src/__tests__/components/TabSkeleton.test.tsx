@@ -16,18 +16,17 @@ describe("TabSkeleton", () => {
     expect(status).toHaveAttribute("aria-label", "A carregar conteúdo");
   });
 
-  it("uses default aria-label when i18n translation is empty", () => {
+  it("uses default aria-label when i18n translation is empty", async () => {
     // Create a separate mock for this test
     jest.resetModules();
-    jest.mock("@/i18n/context", () => ({
+    jest.doMock("@/i18n/context", () => ({
       useI18n: () => ({
         t: { loadingContent: "" }, // Empty string - falsy
       }),
     }));
-    
-    // Need to re-import the component after mocking
-    const TabSkeletonTest = require("@/components/TabSkeleton").default;
-    
+
+    const { default: TabSkeletonTest } = await import("@/components/TabSkeleton");
+
     render(<TabSkeletonTest />);
     const status = screen.getByRole("status");
     expect(status).toBeInTheDocument();

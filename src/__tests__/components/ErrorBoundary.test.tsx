@@ -27,7 +27,6 @@ describe("ErrorBoundary", () => {
   });
 
   it("resets error state when retry button clicked", () => {
-    const Throws = () => { throw new Error("test"); };
     const ErrorBoundaryTest = () => {
       const [errorCount, setErrorCount] = React.useState(0);
       if (errorCount < 1) {

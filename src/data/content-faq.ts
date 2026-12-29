@@ -181,6 +181,81 @@ export const frequentlyAskedQuestions: FAQEntry[] = [
     audience: ["adultos"],
     question: "A menopausa afeta a vida sexual?",
     answer: "Sim, as mudanças hormonais da menopausa podem afetar a libido, a lubrificação vaginal e a função sexual. No entanto, muitas pessoas vivem uma fase sexual satisfatória após a menopausa. Lubrificantes à base de água ou silicone, terapia hormonal substitutiva (após consulta médica) e comunicação com o parceiro podem ajudar. Não hesite em falar com o seu médico sobre quaisquer preocupações.",
+  },
+  // Crianças — limites, segurança online e ajuda
+  {
+    id: "faq-abracos-obrigatorios",
+    audience: ["criancas"],
+    question: "Tenho mesmo de dar abraços ou beijinhos a familiares se não me apetecer?",
+    answer: "Não! O teu corpo é teu e mereces respeito pelos teus limites. Podes ser educado(a) e simpático(a) dizendo olá, acenando ou sorrindo, sem seres obrigado(a) a dar abraços ou beijinhos."
+  },
+  {
+    id: "faq-puberdade-ritmo",
+    audience: ["criancas"],
+    question: "Por que é que alguns amigos já estão a crescer e eu ainda não?",
+    answer: "Cada corpo tem o seu próprio relógio! É completamente normal uns colegas crescerem mais depressa ou mudarem antes de outros. Todos os corpos são diferentes e especiais."
+  },
+  {
+    id: "faq-seguranca-jogos",
+    audience: ["criancas"],
+    question: "O que faço se alguém num jogo online me pedir fotos ou a minha morada?",
+    answer: "Não respondas, não envies nenhuma foto nem dados pessoais (como escola, morada ou password) e conta logo a um adulto de confiança, como os teus pais ou um professor."
+  },
+  {
+    id: "faq-sos-crianca",
+    audience: ["criancas"],
+    question: "Existe algum telefone grátis onde posso pedir ajuda se tiver medo ou dúvidas?",
+    answer: "Sim! Podes ligar grátis para a linha SOS Criança (116 111). Há sempre adultos preparados para te ouvir com calma e ajudar-te a encontrar uma solução segura."
+  },
+  // Jovens — prevenção, saúde e consentimento digital
+  {
+    id: "faq-lubrificante-latex",
+    audience: ["jovens"],
+    question: "Posso usar óleo de bebé ou vaselina com preservativo?",
+    answer: "Não. Produtos à base de óleo (óleo de bebé, óleo de coco, vaselina ou cremes corporais) enfraquecem o látex em poucos minutos e aumentam muito o risco de o preservativo rasgar. Usa sempre lubrificante à base de água ou de silicone."
+  },
+  {
+    id: "faq-pep-72h",
+    audience: ["jovens"],
+    question: "O preservativo rasgou e tenho receio de exposição ao VIH. O que faço?",
+    answer: "Procura imediatamente uma urgência hospitalar do SNS. Existe a PEP (Profilaxia Pós-Exposição), um tratamento gratuito de emergência que reduz muito o risco de infeção se for iniciado o mais depressa possível, no máximo até 72 horas após a exposição."
+  },
+  {
+    id: "faq-hpv-vacina",
+    audience: ["jovens"],
+    question: "A vacina contra o HPV é só para raparigas?",
+    answer: "Não! Em Portugal, a vacina nonavalente contra o HPV faz parte do Programa Nacional de Vacinação (PNV) e é gratuita para raparigas e rapazes aos 10 anos. Se ainda não a tomaste, pergunta no teu centro de saúde."
+  },
+  {
+    id: "faq-sexting-lei",
+    audience: ["jovens"],
+    question: "É crime partilhar fotos íntimas de outra pessoa sem permissão?",
+    answer: "Sim. Em Portugal, partilhar fotografias ou vídeos íntimos de alguém sem o seu consentimento é crime de devassa da vida privada (Artigo 192.º do Código Penal), mesmo que a imagem tenha sido enviada originalmente de forma voluntária. Podes pedir apoio à APAV (116 006) ou à PSP/GNR."
+  },
+  // Adultos — literacia, diversidade e proteção
+  {
+    id: "faq-falar-pornografia",
+    audience: ["adultos"],
+    question: "Como abordar o tema da pornografia com adolescentes?",
+    answer: "Sem vergonha nem tom punitivo. Explica que a pornografia é ficção encenada com objetivos comerciais e não reflete corpos reais, diálogo ou consentimento. Foca a conversa no respeito mútuo, na privacidade online e na literacia mediática."
+  },
+  {
+    id: "faq-apoiar-filho-lgbtqi",
+    audience: ["adultos"],
+    question: "O meu filho partilhou que é LGBTQI+. Como posso apoiá-lo?",
+    answer: "O mais importante é agradecer a confiança, ouvir sem julgar e reafirmar o teu amor e apoio. A aceitação familiar é o maior fator de proteção para a saúde mental de jovens LGBTQI+. Se quiseres orientação adicional, associações como a ILGA Portugal oferecem apoio a famílias."
+  },
+  {
+    id: "faq-hpv-pais",
+    audience: ["adultos"],
+    question: "A partir de que idade devo vacinar os meus filhos contra o HPV em Portugal?",
+    answer: "No Programa Nacional de Vacinação (PNV), a vacina nonavalente contra o HPV é administrada gratuitamente a raparigas e rapazes aos 10 anos, no centro de saúde. Vacinar antes do início da vida sexual oferece a maior proteção possível."
+  },
+  {
+    id: "faq-violencia-domestica-apoio",
+    audience: ["adultos"],
+    question: "Onde pedir apoio confidencial em situações de violência doméstica?",
+    answer: "O Serviço de Informação a Vítimas de Violência Doméstica (CIG) funciona 24 horas por dia de forma gratuita e confidencial através do 800 202 148 ou por SMS gratuito para o 3060. Em caso de perigo imediato, liga 112."
   }
 ];
 

@@ -116,5 +116,59 @@ export const mythsDatabase: MythItem[] = [
     categoryLabel: "Prazer & Corpo",
     explanation: "Verdadeiro! A masturbação é uma forma segura de autodescoberta do corpo, alívio de tensão e bem-estar, desprovida de riscos de gravidez ou ISTs.",
     scientificContext: "Estudos médicos desmistificam quaisquer crenças antigas sobre malefícios físicos, comprovando que a resposta sexual estimula a libertação de endorfinas e relaxamento."
+  },
+  {
+    id: "m13",
+    statement: "Óleo de bebé e vaselina são boas opções para lubrificar preservativos de látex.",
+    isTrue: false,
+    category: "contracecao",
+    categoryLabel: "Contraceção",
+    explanation: "Falso! Produtos oleosos degradam rapidamente o látex e aumentam o risco de rutura do preservativo.",
+    scientificContext: "Deves utilizar exclusivamente lubrificantes à base de água ou de silicone com preservativos de látex."
+  },
+  {
+    id: "m14",
+    statement: "A PEP (Profilaxia Pós-Exposição ao VIH) pode ser iniciada até 72 horas após uma exposição de risco.",
+    isTrue: true,
+    category: "ists",
+    categoryLabel: "ISTs & Prevenção",
+    explanation: "Verdadeiro! Quanto mais cedo for iniciada nas urgências hospitalares do SNS, maior a eficácia na prevenção da infeção pelo VIH.",
+    scientificContext: "O tratamento consiste numa toma diária de medicação antirretroviral durante 28 dias, fornecida gratuitamente no SNS após avaliação médica."
+  },
+  {
+    id: "m15",
+    statement: "Partilhar uma foto íntima de alguém que a enviou de livre vontade é permitido por lei.",
+    isTrue: false,
+    category: "relacoes",
+    categoryLabel: "Relações & Consentimento",
+    explanation: "Falso! Partilhar imagens íntimas sem autorização expressa da pessoa é crime em Portugal.",
+    scientificContext: "O Artigo 192.º do Código Penal português pune a devassa da vida privada, protegendo a intimidade e a imagem de todas as pessoas."
+  },
+  {
+    id: "m16",
+    statement: "A gravidez é completamente impossível durante a menstruação.",
+    isTrue: false,
+    category: "gravidez",
+    categoryLabel: "Gravidez & Fertilidade",
+    explanation: "Falso! Embora a probabilidade seja menor, é possível engravidar se a ovulação ocorrer pouco depois da menstruação.",
+    scientificContext: "Os espermatozoides podem sobreviver até 5 dias no aparelho reprodutor feminino, podendo fecundar um óvulo libertado precocemente."
+  },
+  {
+    id: "m17",
+    statement: "O silêncio ou a falta de resistência física significam consentimento.",
+    isTrue: false,
+    category: "relacoes",
+    categoryLabel: "Relações & Consentimento",
+    explanation: "Falso! O medo ou a surpresa podem causar paralisação. Só um 'sim' livre, consciente e entusiástico é consentimento.",
+    scientificContext: "O consentimento válido exige comunicação clara e ausência de pressão, intimidação ou incapacitação por álcool ou substâncias."
+  },
+  {
+    id: "m18",
+    statement: "A maioria das mulheres precisa apenas de penetração para atingir o orgasmo.",
+    isTrue: false,
+    category: "prazer",
+    categoryLabel: "Prazer & Corpo",
+    explanation: "Falso! A maioria das mulheres (cerca de 70-80%) precisa de estimulação direta do clitóris para atingir o orgasmo.",
+    scientificContext: "O clitóris concentra milhares de terminações nervosas voltadas exclusivamente para o prazer; variar estímulos e comunicar é totalmente normal."
   }
 ];

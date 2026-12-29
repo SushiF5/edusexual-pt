@@ -376,4 +376,69 @@ describe("QuizTab", () => {
     expect(execCommand).toHaveBeenCalledWith("copy");
     expect(screen.getByText("Resultado copiado!")).toBeInTheDocument();
   });
+
+  it("shows the question topic badge", () => {
+    render(<QuizTab audience="jovens" />);
+    expect(screen.getByText("geral")).toBeInTheDocument();
+  });
+
+  it("hides topic filter pills when audience has only one topic", () => {
+    render(<QuizTab audience="jovens" />);
+    expect(screen.queryByRole("group", { name: /filtrar perguntas por tema/i })).not.toBeInTheDocument();
+  });
+
+  it("shows accuracy percentage on the results screen", () => {
+    render(<QuizTab audience="jovens" />);
+    fireEvent.click(screen.getByText("Resposta B"));
+    fireEvent.click(screen.getByText("Seguinte"));
+    fireEvent.click(screen.getByText("Opção Y"));
+    fireEvent.click(screen.getByText("Ver Resultado"));
+    expect(screen.getByText("50% de acerto")).toBeInTheDocument();
+  });
+
+  describe("multi-topic filtering", () => {
+    const originalQuestions: unknown[] = [];
+
+    beforeEach(() => {
+      const contentMock = jest.requireMock("@/data/content") as { quizQuestions: unknown[] };
+      originalQuestions.length = 0;
+      originalQuestions.push(...contentMock.quizQuestions);
+      contentMock.quizQuestions.push({
+        id: "q3",
+        question: "Pergunta sobre IST?",
+        options: ["Sim", "Não"],
+        correctAnswer: 0,
+        explanation: "Explicação IST",
+        topic: "IST",
+        audience: "jovens",
+      });
+    });
+
+    afterEach(() => {
+      const contentMock = jest.requireMock("@/data/content") as { quizQuestions: unknown[] };
+      contentMock.quizQuestions.length = 0;
+      contentMock.quizQuestions.push(...originalQuestions);
+    });
+
+    it("renders topic filter pills when audience has multiple topics", () => {
+      render(<QuizTab audience="jovens" />);
+      const group = screen.getByRole("group", { name: /filtrar perguntas por tema/i });
+      expect(group).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "Todos (3)" })).toHaveAttribute("aria-pressed", "true");
+      expect(screen.getByRole("button", { name: "geral (2)" })).toHaveAttribute("aria-pressed", "false");
+      expect(screen.getByRole("button", { name: "IST (1)" })).toHaveAttribute("aria-pressed", "false");
+    });
+
+    it("filters questions and resets progress when selecting a topic pill", () => {
+      render(<QuizTab audience="jovens" />);
+      fireEvent.click(screen.getByText("Resposta A"));
+      expect(screen.getByText(/Pontos: 1/)).toBeInTheDocument();
+
+      fireEvent.click(screen.getByRole("button", { name: "IST (1)" }));
+      expect(screen.getByRole("button", { name: "IST (1)" })).toHaveAttribute("aria-pressed", "true");
+      expect(screen.getByText("Pergunta sobre IST?")).toBeInTheDocument();
+      expect(screen.getByText(/Pergunta 1 \/ 1/)).toBeInTheDocument();
+      expect(screen.getByText(/Pontos: 0/)).toBeInTheDocument();
+    });
+  });
 });

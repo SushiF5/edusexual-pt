@@ -194,5 +194,102 @@ export const stepGuidesData: StepGuide[] = [
       "Sentir vergonha de procurar ajuda médica.",
       "Usar antibióticos ou pomadas de outras pessoas sem prescrição médica."
     ]
+  },
+  {
+    id: "pep-emergencia-passos",
+    title: "Risco de Exposição ao VIH: Como Aceder à PEP (72h)",
+    subtitle: "Passos urgentes para iniciar a Profilaxia Pós-Exposição ao VIH no SNS dentro do prazo.",
+    icon: "⏱️",
+    badge: "Emergência VIH",
+    estimatedTime: "2 minutos",
+    steps: [
+      {
+        number: 1,
+        title: "Age RÁPIDO — Regra das 72 Horas",
+        instruction: "A PEP (Profilaxia Pós-Exposição ao VIH) tem de ser iniciada obrigatoriamente até 72 horas após uma potencial exposição ao vírus. Quanto mais cedo começares (idealmente nas primeiras horas), maior é a eficácia.",
+        warning: "Após 72 horas, a PEP deixa habitualmente de estar indicada.",
+        icon: "🚨"
+      },
+      {
+        number: 2,
+        title: "Confirmar o Hospital Mais Próximo (SNS 24)",
+        instruction: "Liga para o SNS 24 (808 24 24 24) se tiveres dúvidas sobre qual o serviço de urgência hospitalar público mais próximo com resposta imediata para iniciar a PEP.",
+        tip: "Não vás à farmácia comunitária nem aguardes consulta no médico de família para iniciar a PEP — o início é feito em contexto hospitalar.",
+        icon: "📞"
+      },
+      {
+        number: 3,
+        title: "Ir Diretamente à Urgência Hospitalar",
+        instruction: "Dirige-te ao Serviço de Urgência de um hospital público (preferencialmente com serviço de Doenças Infeciosas) e indica na triagem que houve uma possível exposição de risco ao VIH.",
+        tip: "O atendimento e o tratamento são gratuitos no SNS para utentes com número de utente ou cobertura equivalente.",
+        icon: "🏥"
+      },
+      {
+        number: 4,
+        title: "Avaliação Médica e Teste Rápido",
+        instruction: "O médico avalia o tipo de risco, o tempo decorrido e realiza análises iniciais, incluindo obrigatoriamente um teste de despiste ao VIH antes de iniciar a medicação.",
+        icon: "🧪"
+      },
+      {
+        number: 5,
+        title: "Iniciar o Kit Inicial e Cumprir os 28 Dias",
+        instruction: "Se prescrita, recebes logo a medicação antirretroviral inicial na urgência ou farmácia hospitalar. A toma deve ser cumprida durante 28 dias seguidos, com seguimento em consulta hospitalar (Hospital de Dia de Infeciologia).",
+        warning: "Não interrompas a medicação sem falar com o médico infeciologista.",
+        icon: "💊"
+      }
+    ],
+    commonMistakes: [
+      "Esperar vários dias para 'ver o que acontece' e ultrapassar a janela de 72 horas.",
+      "Procurar a PEP na farmácia comunitária ou apenas no médico de família.",
+      "Parar os comprimidos antes de completar os 28 dias recomendados."
+    ]
+  },
+  {
+    id: "primeira-consulta-sns-passos",
+    title: "Primeira Consulta de Planeamento Familiar no SNS",
+    subtitle: "Como preparar, marcar e tirar o máximo partido de uma consulta gratuita e confidencial.",
+    icon: "📋",
+    badge: "Direitos SNS",
+    estimatedTime: "2 minutos",
+    steps: [
+      {
+        number: 1,
+        title: "Preparar o Que Queres Perguntar",
+        instruction: "Escreve no telemóvel ou num papel as tuas dúvidas (contraceção, ciclo menstrual, dor, rastreios de IST ou vacinação HPV) para não te esqueceres de nada na consulta.",
+        tip: "Podes também anotar a data da última menstruação e medicamentos que tomes regularmente.",
+        icon: "📝"
+      },
+      {
+        number: 2,
+        title: "Marcar no Centro de Saúde ou USF",
+        instruction: "Podes marcar consulta de planeamento familiar presencialmente, por telefone ou através da app SNS 24. Em muitos centros de saúde existem também horários dedicados a jovens.",
+        tip: "A consulta é gratuita e não precisa de autorização dos pais para jovens.",
+        icon: "📅"
+      },
+      {
+        number: 3,
+        title: "Esclarecer Confidencialidade no Início",
+        instruction: "Se estiveres nervoso(a) sobre privacidade, pergunta logo no início como funciona o sigilo médico. Os profissionais de saúde estão obrigados à confidencialidade.",
+        icon: "🔒"
+      },
+      {
+        number: 4,
+        title: "Escolher o Método Mais Adequado a Ti",
+        instruction: "Conversa sobre o teu estilo de vida e preferências para escolher o método contracetivo ideal — lembrando que só o preservativo protege contra a maioria das IST.",
+        tip: "No SNS podes obter preservativos e vários métodos contracetivos gratuitamente.",
+        icon: "🛡️"
+      },
+      {
+        number: 5,
+        title: "Agendar Rastreios e Seguimento",
+        instruction: "Pergunta se está indicado fazer análises ou testes de IST, verificar a vacina do HPV e quando deves voltar para acompanhamento.",
+        icon: "✅"
+      }
+    ],
+    commonMistakes: [
+      "Achar que é preciso autorização parental para aceder ao planeamento familiar.",
+      "Esconder sintomas ou dúvidas por vergonha — os profissionais estão lá para ajudar sem julgar.",
+      "Assumir que a pílula ou implante substituem o preservativo na proteção contra IST."
+    ]
   }
 ];

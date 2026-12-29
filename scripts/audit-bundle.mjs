@@ -17,7 +17,12 @@ function kib(bytes) {
 }
 
 function main() {
-  const manifest = JSON.parse(fs.readFileSync('.next/build-manifest.json', 'utf8'));
+  const manifestPath = '.next/build-manifest.json';
+  if (!fs.existsSync(manifestPath)) {
+    console.error('❌ Ficheiro .next/build-manifest.json não encontrado. Corre "npm run build" primeiro.');
+    process.exit(1);
+  }
+  const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
   const files = [...(manifest.polyfillFiles || []), ...(manifest.rootMainFiles || [])];
 
   if (files.length === 0) {
@@ -36,7 +41,6 @@ function main() {
     const gzip = gzipSync(raw).length;
     totalGzip += gzip;
 
-    const rawKB = raw.length / 1024;
     const gzipKB = gzip / 1024;
     const flag = gzipKB > LIMITS.perFileGzipKB ? ' ❌ EXCEDE LIMITE' : '';
 

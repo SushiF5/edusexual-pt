@@ -82,4 +82,13 @@ describe("/api/telegram", () => {
       global.fetch = originalFetch;
     }
   });
+
+  it("should return 400 when JSON body is malformed", async () => {
+    const req = {
+      json: jest.fn().mockRejectedValue(new SyntaxError("Unexpected token")),
+    } as unknown as Request;
+
+    const res = await POST(req);
+    expect(res.status).toBe(400);
+  });
 });

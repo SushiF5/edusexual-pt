@@ -13,11 +13,11 @@ export const quizQuestionsJovens: QuizQuestion[] = [
   {
     id: "q2",
     audience: "jovens",
-    topic: "Anatomia",
+    topic: "Contracepção",
     question: "O que é a pílula do dia seguinte?",
     options: ["Um método contracetivo regular", "Um método de emergência", "Um tratamento para IST", "Um suplemento vitamínico"],
     correctAnswer: 1,
-    explanation: "A pílula do dia seguinte é para emergências e não deve substituir a contraceção regular."
+    explanation: "A pílula do dia seguinte é apenas para emergências e não deve substituir a contraceção regular."
   },
   {
     id: "q3",
@@ -58,11 +58,11 @@ export const quizQuestionsJovens: QuizQuestion[] = [
   {
     id: "q7",
     audience: "jovens",
-    topic: "Contracepção",
-    question: "A pílula do dia seguinte é um método contracetivo regular?",
-    options: ["Sim, pode usar-se sempre", "Não, é apenas para emergências", "É mais eficaz que a pílula normal", "Substitui o preservativo"],
+    topic: "IST",
+    question: "Qual é o prazo máximo para iniciar a PEP (Profilaxia Pós-Exposição ao VIH) após uma exposição de risco?",
+    options: ["Até 24 horas", "Até 72 horas", "Até 7 dias", "Até 30 dias"],
     correctAnswer: 1,
-    explanation: "A pílula do dia seguinte é apenas para emergências. Não deve substituir a contraceção regular pois é menos eficaz e tem mais efeitos secundários."
+    explanation: "A PEP é um tratamento de emergência gratuito nas urgências hospitalares do SNS e deve ser iniciada o quanto antes, até 72 horas após a exposição."
   },
   {
     id: "q8",
@@ -80,7 +80,7 @@ export const quizQuestionsJovens: QuizQuestion[] = [
     question: "Qual a eficácia do preservativo quando bem usado?",
     options: ["50%", "70%", "85%", "98%"],
     correctAnswer: 3,
-    explanation: "Quando usado corretamente em todas as relações, o preservativo tem 98% de eficácia. No uso típico (erros ocasionais), a eficácia desce para cerca de 85%."
+    explanation: "Quando usado corretamente em todas as relações, o preservativo tem 98% de eficácia. No uso típico (erros ocasionais), a eficácia desce para cerca de 87%."
   },
   {
     id: "q10",
@@ -114,7 +114,7 @@ export const quizQuestionsJovens: QuizQuestion[] = [
     audience: "jovens",
     topic: "Consentimento",
     question: "Alguém sob efeito de álcool pode dar consentimento sexual válido?",
-    options: ["Sim, se disser 'sim'", "Não, o álcool afeta a capacidade de decidir conscientamente", "Depende da quantidade de álcool", "Sim, se não estiver completamente embriagado"],
+    options: ["Sim, se disser 'sim'", "Não, o álcool afeta a capacidade de decidir conscientemente", "Depende da quantidade de álcool", "Sim, se não estiver completamente embriagado"],
     correctAnswer: 1,
     explanation: "O álcool compromete a capacidade de tomar decisões conscientes. Uma pessoa embriagada não pode dar consentimento válido."
   },
@@ -187,6 +187,146 @@ export const quizQuestionsJovens: QuizQuestion[] = [
     ],
     correctAnswer: 1,
     explanation: "O clitóris é o principal órgão do prazer feminino com mais de 8.000 terminações nervosas. A penetração sozinha raramente é suficiente — a estimulação direta do clitóris é normal e essencial para a maioria."
+  },
+  {
+    id: "q19",
+    audience: "jovens",
+    topic: "IST",
+    question: "Em Portugal, quem tem direito à vacina gratuita contra o HPV no Programa Nacional de Vacinação (PNV)?",
+    options: [
+      "Apenas raparigas aos 18 anos",
+      "Raparigas e rapazes aos 10 anos",
+      "Apenas pessoas com sintomas",
+      "Ninguém, é sempre paga"
+    ],
+    correctAnswer: 1,
+    explanation: "A vacina nonavalente contra o HPV faz parte do PNV em Portugal e é gratuita para raparigas e rapazes aos 10 anos, prevenindo cancros e verrugas genitais."
+  },
+  {
+    id: "q20",
+    audience: "jovens",
+    topic: "Contracepção",
+    question: "O que significa o conceito de 'Dupla Proteção'?",
+    options: [
+      "Usar dois preservativos ao mesmo tempo",
+      "Usar preservativo juntamente com outro método contracetivo eficaz (como pílula, implante ou DIU)",
+      "Tomar duas pílulas no mesmo dia",
+      "Usar contraceção de emergência antes da relação"
+    ],
+    correctAnswer: 1,
+    explanation: "A Dupla Proteção combina um método muito eficaz contra gravidez (ex: pílula, DIU, implante) com o preservativo, que protege contra IST. Nunca se devem usar dois preservativos juntos."
+  },
+  {
+    id: "q21",
+    audience: "jovens",
+    topic: "Contracepção",
+    question: "Que tipo de lubrificante é seguro usar com preservativos de látex?",
+    options: [
+      "Óleo de bebé ou vaselina",
+      "Lubrificante à base de água ou silicone",
+      "Cremes corporais hidratantes",
+      "Óleo de coco"
+    ],
+    correctAnswer: 1,
+    explanation: "Óleos e vaselina degradam o látex em poucos minutos e podem fazer o preservativo rasgar. Usa sempre lubrificante à base de água ou de silicone."
+  },
+  {
+    id: "q22",
+    audience: "jovens",
+    topic: "IST",
+    question: "O que é a 'janela imunológica' num teste de VIH?",
+    options: [
+      "A hora do dia em que o teste funciona melhor",
+      "O período entre a possível exposição e o momento em que o teste consegue detetar a infeção",
+      "O tempo que se espera pela consulta",
+      "O prazo de validade do preservativo"
+    ],
+    correctAnswer: 1,
+    explanation: "Durante a janela imunológica o teste pode dar falso negativo mesmo que exista infeção. Respeitar esse prazo (e repetir se indicado pelo profissional de saúde) garante um resultado fiável."
+  },
+  {
+    id: "q23",
+    audience: "jovens",
+    topic: "Consentimento",
+    question: "Partilhar uma fotografia íntima de alguém sem o seu consentimento é legal em Portugal?",
+    options: [
+      "Sim, se a pessoa enviou voluntariamente",
+      "Não, constitui crime de devassa da vida privada",
+      "Só é ilegal se for publicada em jornais",
+      "Depende da idade da pessoa que partilha"
+    ],
+    correctAnswer: 1,
+    explanation: "Enviar ou partilhar imagens íntimas sem autorização é crime em Portugal (Artigo 192.º do Código Penal). Quem recebeu uma foto privada não tem o direito de a reencaminhar."
+  },
+  {
+    id: "q24",
+    audience: "jovens",
+    topic: "Saúde Sexual",
+    question: "As consultas de Planeamento Familiar no SNS para jovens são confidenciais?",
+    options: [
+      "Não, os pais são sempre informados de tudo",
+      "Sim, os profissionais de saúde estão obrigados a sigilo médico",
+      "Só são confidenciais a partir dos 25 anos",
+      "Apenas se forem pagas"
+    ],
+    correctAnswer: 1,
+    explanation: "As consultas de Planeamento Familiar são gratuitas no SNS e os médicos e enfermeiros estão vinculados ao sigilo médico e à confidencialidade."
+  },
+  {
+    id: "q25",
+    audience: "jovens",
+    topic: "Contracepção",
+    question: "Até quantas horas após uma relação desprotegida podem atuar os métodos de contraceção de emergência?",
+    options: [
+      "Apenas até 12 horas",
+      "Até 72h (levonorgestrel) ou 120h (ulipristal), sendo mais eficaz quanto mais cedo",
+      "Até 2 semanas",
+      "Só funcionam no dia seguinte às 9h"
+    ],
+    correctAnswer: 1,
+    explanation: "O levonorgestrel atua até 72 horas (3 dias) e o acetato de ulipristal até 120 horas (5 dias). Em ambos os casos, a eficácia é tanto maior quanto mais depressa forem tomados."
+  },
+  {
+    id: "q26",
+    audience: "jovens",
+    topic: "Identidade",
+    question: "Qual é a diferença entre identidade de género e orientação sexual?",
+    options: [
+      "São exatamente a mesma coisa",
+      "Identidade de género é quem a pessoa é; orientação sexual é por quem a pessoa sente atração",
+      "Identidade de género depende da roupa",
+      "Orientação sexual é uma escolha"
+    ],
+    correctAnswer: 1,
+    explanation: "Identidade de género diz respeito à vivência interna do género de cada pessoa (ex: cisgénero, transgénero, não-binário). Orientação sexual diz respeito à atração afetiva/sexual por outras pessoas."
+  },
+  {
+    id: "q27",
+    audience: "jovens",
+    topic: "Gravidez",
+    question: "Durante quanto tempo podem os espermatozoides sobreviver no corpo feminino após uma relação sexual?",
+    options: [
+      "Apenas 2 horas",
+      "Até 5 dias",
+      "Até 30 dias",
+      "Apenas durante a menstruação"
+    ],
+    correctAnswer: 1,
+    explanation: "Os espermatozoides podem permanecer viáveis no trato reprodutor feminino até 5 dias, motivo pelo qual é possível engravidar mesmo se a ovulação ocorrer alguns dias depois."
+  },
+  {
+    id: "q28",
+    audience: "jovens",
+    topic: "Anatomia",
+    question: "Ter ciclos menstruais irregulares nos primeiros anos após a menarca é normal?",
+    options: [
+      "Não, significa sempre um problema grave",
+      "Sim, é comum enquanto o sistema hormonal amadurece",
+      "Só acontece em atletas",
+      "O ciclo tem sempre exatamente 28 dias"
+    ],
+    correctAnswer: 1,
+    explanation: "Nos primeiros 2 a 3 anos após a primeira menstruação é habitual os ciclos variarem em duração. Se houver dor intensa ou atrasos muito prolongados, convém consultar o médico."
   }
 ];
 

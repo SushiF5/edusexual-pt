@@ -85,12 +85,15 @@ export async function GET() {
 
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 10000);
-
-    const res = await fetch(RSS_URL, {
-      next: { revalidate: 900 },
-      signal: controller.signal,
-    });
-    clearTimeout(timeout);
+    let res: Response;
+    try {
+      res = await fetch(RSS_URL, {
+        next: { revalidate: 900 },
+        signal: controller.signal,
+      });
+    } finally {
+      clearTimeout(timeout);
+    }
 
     if (!res.ok) {
       return NextResponse.json({ error: "Failed to fetch RSS" }, { status: 502 });
@@ -99,7 +102,14 @@ export async function GET() {
     const xml = await res.text();
     const episodes = parseRSS(xml);
 
-    return NextResponse.json({ episodes });
+    return NextResponse.json(
+      { episodes },
+      {
+        headers: {
+          "Cache-Control": "public, s-maxage=900, stale-while-revalidate=300",
+        },
+      }
+    );
   } catch (error) {
     console.error("API Error fetching podcast:", error);
     return NextResponse.json({ error: "Internal server error" }, { status: 500 });

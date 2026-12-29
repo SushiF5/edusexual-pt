@@ -23,8 +23,8 @@ Um espaço seguro, anónimo e acessível para aprender sobre saúde sexual e rel
 |---|---|
 | 🎯 **Perfis de Audiência** | Conteúdo adaptado para **Crianças**, **Jovens** e **Adultos/Educadores** |
 | 📖 **Artigos & Áudio** | Temas com leitura em áudio integrada e carregamento progressivo |
-| 🛠️ **Ferramentas Interativas** | Comparador de contracetivos, Mito ou Verdade, Quiz, Consentimento & Relações, Guia de Testes IST, Simulador do Ciclo Menstrual e Guias Passo a Passo |
-| 📚 **Recursos, Glossário & FAQ** | Guias descarregáveis em PDF, glossário pesquisável, perguntas frequentes e recursos em Portugal |
+| 🛠️ **Ferramentas Interativas** | Comparador de contracetivos, Mito ou Verdade (18 mitos), Quiz por tema (56 perguntas), Consentimento & Relações, Guia de Testes IST, Simulador do Ciclo Menstrual e 5 Guias Passo a Passo (incluindo PEP 72h e 1.ª Consulta SNS) |
+| 📚 **Recursos, Glossário & FAQ** | 6 guias práticos e descarregáveis em PDF, glossário pesquisável (22 termos), 42 perguntas frequentes e recursos em Portugal |
 | 📞 **Linhas & Direitos** | Contactos oficiais verificados em Portugal (SNS 24, Sexualidade em Linha, Linha Juventude, APAV, CIG, SOS Criança, Voz de Apoio) |
 | 💬 **Tira Dúvidas** | Envio anónimo de perguntas via Telegram (com escape HTML e rate limiting) |
 | 🎙️ **Podcast** | Integração RSS com player e transcrição do podcast "Descomplicando" |
@@ -110,7 +110,7 @@ src/
 ├── data/                   # Conteúdos estruturados (tópicos, FAQ, quizzes, linhas, ISTs, contracetivos)
 ├── i18n/                   # Internacionalização (PT, EN, ES)
 ├── lib/                    # Utilitários (rate limiting, focus trap, atalhos, contraste, PDF, Stitch)
-└── __tests__/              # 42 suítes de testes (472 testes)
+└── __tests__/              # 42 suítes de testes (483 testes)
 ```
 
 ## 🔒 Privacidade

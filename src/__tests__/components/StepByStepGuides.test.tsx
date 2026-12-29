@@ -137,4 +137,20 @@ describe("StepByStepGuides", () => {
     const bookmarkBtn = screen.getByRole("button", { name: /guardar nos favoritos/i });
     expect(bookmarkBtn).toHaveTextContent("☆");
   });
+
+  it("switches to HIV PEP 72h emergency guide and displays 5 steps", () => {
+    mount(<StepByStepGuides />);
+    fireEvent.click(screen.getByText(/risco de exposição ao vih: como aceder à pep/i));
+    expect(screen.getAllByText(/Emergência VIH/i).length).toBeGreaterThan(0);
+    expect(screen.getByText(/passo 1 de 5/i)).toBeInTheDocument();
+    expect(screen.getByText(/age rápido — regra das 72 horas/i)).toBeInTheDocument();
+  });
+
+  it("switches to SNS first family planning appointment guide and displays 5 steps", () => {
+    mount(<StepByStepGuides />);
+    fireEvent.click(screen.getByText(/primeira consulta de planeamento familiar no sns/i));
+    expect(screen.getAllByText(/Direitos SNS/i).length).toBeGreaterThan(0);
+    expect(screen.getByText(/passo 1 de 5/i)).toBeInTheDocument();
+    expect(screen.getByText(/preparar o que queres perguntar/i)).toBeInTheDocument();
+  });
 });

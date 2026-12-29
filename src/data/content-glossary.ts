@@ -152,5 +152,59 @@ export const glossaryTerms: GlossaryTerm[] = [
     definition: "A troca consciente e consensual de mensagens, fotos ou vídeos íntimos entre pessoas, com o compromisso absoluto de nunca partilhar com terceiros.",
     detailedContext: "A partilha não autorizada de imagens íntimas sem o consentimento da pessoa constitui um crime de devassa da vida privada previsto no Código Penal Português (Artigo 192º).",
     tags: ["segurança online", "nudes", "crime", "privacidade"]
+  },
+  {
+    id: "menarca",
+    term: "Menarca",
+    category: "anatomia",
+    categoryLabel: "Anatomia & Corpo",
+    definition: "O nome médico da primeira menstruação, que marca uma etapa normal da puberdade.",
+    detailedContext: "Em Portugal ocorre em média entre os 11 e os 13 anos (média de 12 anos). É comum que os ciclos sejam irregulares nos primeiros 2 a 3 anos.",
+    tags: ["puberdade", "ciclo", "menstruacao"]
+  },
+  {
+    id: "menopausa",
+    term: "Menopausa",
+    category: "anatomia",
+    categoryLabel: "Anatomia & Corpo",
+    definition: "Fase natural da vida em que os ovários reduzem a produção hormonal e a menstruação cessa definitivamente (após 12 meses consecutivos sem período).",
+    detailedContext: "Costuma ocorrer entre os 45 e os 55 anos. Pode trazer sintomas como afrontamentos ou menor lubrificação, mas existem apoios médicos eficazes.",
+    tags: ["hormonas", "adultos", "saude"]
+  },
+  {
+    id: "assexualidade",
+    term: "Assexualidade",
+    category: "identidade",
+    categoryLabel: "Identidade & Género",
+    definition: "Orientação sexual caracterizada pela ausência ou baixa frequência de atração sexual por outras pessoas.",
+    detailedContext: "As pessoas assexuais podem ou não sentir atração romântica e formar relações afetivas profundas e saudáveis. Faz parte da diversidade humana.",
+    tags: ["orientacao", "diversidade", "lgbtqi+"]
+  },
+  {
+    id: "lubrificante",
+    term: "Lubrificante Íntimo",
+    category: "saude",
+    categoryLabel: "Saúde & Prevenção",
+    definition: "Gel ou líquido seguro para reduzir o atrito durante a intimidade e aumentar o conforto e o prazer.",
+    detailedContext: "Com preservativos de látex devem usar-se apenas fórmulas à base de água ou de silicone; óleos e vaselina degradam o látex.",
+    tags: ["conforto", "preservativo", "prazer"]
+  },
+  {
+    id: "larc",
+    term: "LARC (Contracetivos Reversíveis de Longa Duração)",
+    category: "saude",
+    categoryLabel: "Saúde & Prevenção",
+    definition: "Métodos contracetivos de altíssima eficácia (>99%) que atuam durante vários anos sem depender da toma diária, como o implante subcutâneo ou o DIU/SIU.",
+    detailedContext: "São reversíveis a qualquer momento por um profissional de saúde e estão frequentemente disponíveis de forma gratuita no SNS.",
+    tags: ["contracecao", "implante", "sns", "eficacia"]
+  },
+  {
+    id: "ivg",
+    term: "IVG (Interrupção Voluntária da Gravidez)",
+    category: "direitos",
+    categoryLabel: "Direitos & Legislação",
+    definition: "Direito legal e gratuito em Portugal que permite interromper uma gravidez por opção da mulher até às 10 semanas completas de gestação.",
+    detailedContext: "Realizada no SNS com total confidencialidade e acompanhamento médico, ou em clínicas privadas autorizadas, sendo precedida de consulta de informação.",
+    tags: ["direitos", "sns", "lei", "gravidez"]
   }
 ];

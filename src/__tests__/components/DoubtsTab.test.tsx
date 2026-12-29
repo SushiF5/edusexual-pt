@@ -296,4 +296,47 @@ describe("DoubtsTab", () => {
     const live = screen.getByText("1/2000");
     expect(live).toHaveAttribute("aria-live", "polite");
   });
+
+  it("shows rate limit message on HTTP 429", async () => {
+    global.fetch = jest.fn().mockResolvedValue({
+      ok: false,
+      status: 429,
+      text: () => Promise.resolve("Too many requests"),
+    });
+    render(
+      <DoubtsTab
+        {...defaultProps}
+        questionForm={{ name: "", question: "Teste" }}
+        setIsSending={jest.fn()}
+      />
+    );
+    fireEvent.submit(screen.getByLabelText("Pergunta"));
+    await waitFor(() => {
+      expect(screen.getByRole("alert")).toHaveTextContent(/Demasiados pedidos/i);
+    });
+  });
+
+  it("shows unavailable message on HTTP 503", async () => {
+    global.fetch = jest.fn().mockResolvedValue({
+      ok: false,
+      status: 503,
+      text: () => Promise.resolve("Unavailable"),
+    });
+    render(
+      <DoubtsTab
+        {...defaultProps}
+        questionForm={{ name: "", question: "Teste" }}
+        setIsSending={jest.fn()}
+      />
+    );
+    fireEvent.submit(screen.getByLabelText("Pergunta"));
+    await waitFor(() => {
+      expect(screen.getByRole("alert")).toHaveTextContent(/temporariamente indisponível/i);
+    });
+  });
+
+  it("limits name input length to 100 characters", () => {
+    render(<DoubtsTab {...defaultProps} />);
+    expect(screen.getByLabelText("Nome")).toHaveAttribute("maxLength", "100");
+  });
 });

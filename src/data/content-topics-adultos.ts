@@ -171,17 +171,16 @@ Impacto: Estudos mostram que jovens LGBTQI+ com famílias aceitantes têm 40% me
         title: "O que Diz a Lei sobre Educação Sexual em Portugal",
         category: "Lei",
         audioUrl: "/audio/MP3/lei-educacao-sexual.mp3",
-        content: `A educação sexual é obrigatória nas escolas portuguesas desde 2001:
+        content: `A educação sexual é obrigatória nos estabelecimentos de ensino básico e secundário em Portugal:
 
-- Lei n.º 129/99 (alterada pela Lei n.º 60/2002): Estabelece o regime jurídico da educação sexual nas escolas.
-- É obrigatória no ensino básico e secundário.
-- Deve ser ministrada de forma integrada, transversal e adaptada à idade.
-- As escolas devem elaborar um Projeto de Educação Sexual em parceria com a comunidade educativa.
+- Lei n.º 60/2009, de 6 de agosto: Estabelece o regime de aplicação da educação sexual em meio escolar, com frequência obrigatória para os alunos.
+- Portaria n.º 196-A/2010, de 9 de abril: Regulamenta a lei, definindo os conteúdos obrigatórios por ciclo de ensino e a articulação com as unidades de saúde locais.
+- Cada agrupamento deve constituir uma equipa de educação para a saúde e educação sexual, designar um professor coordenador e promover o funcionamento de Gabinetes de Informação e Apoio ao Aluno (GIAA).
 
 O que a lei prevê:
-- A educação sexual não se limita à biologia — aborda também afetos, relações, igualdade de género e prevenção de violência.
-- Os pais podem acompanhar o projeto da escola mas NÃO podem impedir a participação do(a) filho(a).
-- A escola deve informar os pais sobre o conteúdo programático.`
+- Valorização da afetividade e da sexualidade, escolhas informadas e seguras, prevenção de IST e de gravidezes não desejadas.
+- Prevenção de todas as formas de violência, abuso sexual e discriminação em função do sexo ou da orientação sexual.
+- As escolas devem informar as famílias sobre os conteúdos programáticos e articular o projeto educativo com a comunidade escolar.`
       },
       {id: "curriculo-dge",
         title: "Educação Sexual no Currículo: Orientações da DGE",
@@ -260,7 +259,7 @@ Plataformas online:
 
 4. Linha do Continuum: Colocar afirmações numa linha de "Concordo totalmente" a "Discordo totalmente" (ex: "Se amas alguém, fazes tudo o que a pessoa quer"). Os alunos posicionam-se e justificam.
 
-5. Análise de Mídia: Comparar imagens de redes sociais vs. realidade, ou cenas de séries/filmes — discutir o que é real e o que é ficção.
+5. Análise de Media: Comparar imagens de redes sociais vs. realidade, ou cenas de séries/filmes — discutir o que é real e o que é ficção.
 
 6. Mapa de Recursos: Os alunos investigam e criam um mapa com os recursos de saúde sexual disponíveis na sua zona (centros de saúde, APF, linhas de apoio).`
       },

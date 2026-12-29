@@ -194,7 +194,7 @@ Se a tristeza durar muitos dias ou não conseguires fazer as tuas coisas normais
         audioUrl: "/audio/MP3/bebes-onde-vem.mp3",
         content: `Um bebé começa quando um espermatozoide (do pai) encontra um óvulo (da mãe) — isso acontece dentro do corpo da mãe, num sítio especial chamado útero. O bebé cresce lá 9 meses até nascer.
 
-Às vezes as famílias não podem ter bebés assim e adotam — escolhem uma criança para amar e cuidar para sempre. De onde vens não importa: és amado(a) lo mesmo.`
+Às vezes as famílias não podem ter bebés assim e adotam — escolhem uma criança para amar e cuidar para sempre. De onde vens não importa: és amado(a) na mesma.`
       },
     ]
   },

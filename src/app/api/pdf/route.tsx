@@ -72,6 +72,8 @@ export async function GET(request: NextRequest) {
         "Content-Type": "application/pdf",
         "Content-Disposition": `attachment; filename="${safeFilename}.pdf"`,
         "Content-Length": pdfBytes.byteLength.toString(),
+        "Cache-Control": "public, max-age=3600, stale-while-revalidate=86400",
+        "X-Content-Type-Options": "nosniff",
       },
     });
   } catch (error) {

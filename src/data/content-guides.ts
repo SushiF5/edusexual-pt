@@ -35,7 +35,7 @@ export const guides: Guide[] = [
     sections: [
       {
         heading: "O que diz a lei",
-        body: "A educação sexual é obrigatória nas escolas portuguesas (Lei n.º 60/2013, alterada pela Lei n.º 115/2019). Deve ser lecionada de forma transversal ou em área disciplinar específica, com um mínimo de 6 sessões por ano.\n\nOs temas obrigatórios incluem: desenvolvimento humano, relações interpessoais, habilidades pessoais, saúde sexual e comportamento sexual."
+        body: "A educação sexual é obrigatória nas escolas portuguesas (Lei n.º 60/2009, de 6 de agosto, regulamentada pela Portaria n.º 196-A/2010). Deve ser lecionada de forma transversal ou em área disciplinar específica, em articulação com as famílias e os centros de saúde locais.\n\nOs temas obrigatórios incluem: desenvolvimento humano, relações interpessoais, habilidades pessoais, saúde sexual e comportamento sexual."
       },
       {
         heading: "Criar um espaço seguro",
@@ -85,7 +85,7 @@ export const guides: Guide[] = [
     sections: [
       {
         heading: "As 5 regras do teu corpo",
-        body: "1. O teu corpo é TEU — ninguém te pode tocar sem o teu permissão.\n2. As partes cobertas pelo fato de banho são PRIVADAS — só tu, os teus pais (para te lavar) ou o médico (com os teus pais presentes) podem ver ou tocar.\n3. Se alguém te pede para guardar um segredo que te deixa triste ou com medo — CONTA a um adulto de confiança.\n4. Dizer NÃO não é ser mal-educado — é proteger-te!\n5. Se alguém te faz sentir desconfortável, PODES sempre contar — nunca é culpa tua."
+        body: "1. O teu corpo é TEU — ninguém te pode tocar sem a tua permissão.\n2. As partes cobertas pelo fato de banho são PRIVADAS — só tu, os teus pais (para te lavar) ou o médico (com os teus pais presentes) podem ver ou tocar.\n3. Se alguém te pede para guardar um segredo que te deixa triste ou com medo — CONTA a um adulto de confiança.\n4. Dizer NÃO não é ser mal-educado — é proteger-te!\n5. Se alguém te faz sentir desconfortável, PODES sempre contar — nunca é culpa tua."
       },
       {
         heading: "Quando pedir ajuda",
@@ -98,6 +98,56 @@ export const guides: Guide[] = [
       {
         heading: "Ligações importantes",
         body: "— Linha Criança: 116 111 (grátis, pode ligar de qualquer telemóvel).\n— SOS Criança: 116 111.\n— Emergência: 112.\n— Fala sempre com um adulto de confiança — pais, professores, ou liga para estas linhas."
+      }
+    ]
+  },
+  {
+    id: "guia-jovens-sns-direitos",
+    title: "Guia para Jovens: Direitos no SNS e Sigilo Médico",
+    description: "Conhece os teus direitos nas consultas de saúde sexual, planeamento familiar e confidencialidade em Portugal.",
+    icon: "🏥",
+    audience: "jovens",
+    sections: [
+      {
+        heading: "Consultas gratuitas e sem autorização parental",
+        body: "No Serviço Nacional de Saúde (SNS), as consultas de planeamento familiar e saúde juvenil são gratuitas, incluindo para jovens menores de 18 anos.\n\nNão precisas de pedir autorização aos teus pais ou encarregados de educação para ir a uma consulta de saúde sexual, pedir informação, fazer rastreios de IST ou obter métodos contracetivos gratuitos (preservativos, pílula, implante, DIU ou contraceção de emergência)."
+      },
+      {
+        heading: "Como funciona o sigilo médico",
+        body: "Os profissionais de saúde estão legal e deontologicamente obrigados a guardar sigilo sobre o que partilhas na consulta.\n\nA confidencialidade só pode ser quebrada em situações excecionais de risco grave para a tua vida ou integridade física (por exemplo, suspeita de abuso ou violência). Em caso de dúvida, podes perguntar diretamente ao médico ou enfermeiro logo no início da consulta."
+      },
+      {
+        heading: "O que esperar da primeira consulta",
+        body: "— Conversa sobre o teu histórico de saúde e dúvidas sem julgamentos.\n— Explicação das opções de contraceção e dupla proteção.\n— Pedido de análises ou testes rápidos de IST se houver vida sexual ativa.\n— Acesso gratuito a preservativos e outros métodos recomendados."
+      },
+      {
+        heading: "Onde marcar",
+        body: "— No teu Centro de Saúde / Unidade de Saúde Familiar (USF), presencialmente ou através da app SNS 24.\n— Nas consultas para jovens da APF (apf.pt).\n— Em caso de dúvida sobre onde ir: liga para o SNS 24 (808 24 24 24)."
+      }
+    ]
+  },
+  {
+    id: "guia-pais-seguranca-digital",
+    title: "Guia para Pais: Segurança Digital e Grooming",
+    description: "Como prevenir riscos online, reconhecer sinais de manipulação e agir em caso de partilha não consentida de imagens.",
+    icon: "🔐",
+    audience: "adultos",
+    sections: [
+      {
+        heading: "Prevenção no dia a dia",
+        body: "— Mantenha o diálogo aberto: crianças e jovens devem saber que não serão castigados se contarem que algo correu mal online.\n— Defina regras claras e proporcionais à idade sobre perfis privados, pedidos de amizade e partilha de dados pessoais.\n— Explique que na internet nem todas as pessoas são quem dizem ser."
+      },
+      {
+        heading: "Sinais de alerta de grooming",
+        body: "— Secretismo excessivo ao usar o telemóvel ou computador.\n— Contacto frequente com pessoas desconhecidas ou oferta de presentes digitais/dinheiro em jogos.\n— Alterações súbitas de humor, ansiedade ou isolamento.\n— Pedidos progressivos de fotografias ou conversas de teor íntimo."
+      },
+      {
+        heading: "Como agir se houver partilha de imagens íntimas",
+        body: "1. Apoie o menor sem culpabilização.\n2. Não apague nem reencaminhe as mensagens ou imagens: guarde capturas de ecrã e ligações como prova.\n3. Bloqueie o agressor e denuncie o conteúdo na própria plataforma.\n4. Peça ajuda especializada através da Linha Internet Segura, APAV (116 006), PSP ou GNR."
+      },
+      {
+        heading: "Apoio em Portugal",
+        body: "— SOS Criança: 116 111 (gratuito e confidencial).\n— APAV: 116 006 (apoio a vítimas).\n— Emergência: 112 (risco imediato)."
       }
     ]
   }

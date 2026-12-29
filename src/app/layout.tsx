@@ -33,13 +33,21 @@ export const metadata: Metadata = {
     siteName: "EduSexual PT",
     locale: "pt_PT",
     type: "website",
-    images: [{ url: "https://edusexual-pt.vercel.app/og-image.svg", width: 1200, height: 630 }],
+    images: [
+      {
+        url: "https://edusexual-pt.vercel.app/og-image.png",
+        width: 1200,
+        height: 630,
+        type: "image/png",
+        alt: "EduSexual PT — Educação Sexual para Todas as Idades",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "EduSexual PT — Educação Sexual",
     description: "Portal de educação sexual para crianças, jovens e adultos.",
-    images: ["https://edusexual-pt.vercel.app/og-image.svg"],
+    images: ["https://edusexual-pt.vercel.app/og-image.png"],
   },
   robots: { index: true, follow: true },
   manifest: "/manifest.json",
@@ -94,7 +102,7 @@ export default function RootLayout({
               "Portal de educação sexual em português para crianças, jovens e adultos.",
             logo: {
               "@type": "ImageObject",
-              url: "https://edusexual-pt.vercel.app/icon.svg",
+              url: "https://edusexual-pt.vercel.app/pwa-512x512.png",
             },
           }),
         }}

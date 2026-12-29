@@ -19,13 +19,13 @@ export default function DoubtsTab({
   audience, submitted, setSubmitted, questionForm, setQuestionForm, isSending, setIsSending
 }: DoubtsTabProps) {
   const { t } = useI18n();
-  const [error, setError] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!questionForm.question.trim() || isSending) return;
     setIsSending(true);
-    setError(false);
+    setError(null);
     let success = false;
     try {
       const res = await fetch("/api/telegram", {
@@ -40,13 +40,19 @@ export default function DoubtsTab({
       if (!res.ok) {
         const errorText = await res.text();
         console.error("Telegram API error:", errorText);
-        setError(true);
+        if (res.status === 429) {
+          setError("Demasiados pedidos seguidos. Aguarda um minuto e tenta novamente.");
+        } else if (res.status === 503) {
+          setError("Serviço temporariamente indisponível. Tenta novamente mais tarde ou usa uma linha de apoio abaixo.");
+        } else {
+          setError(t.questionSendError || "Erro ao enviar pergunta. Tenta novamente.");
+        }
       } else {
         success = true;
       }
     } catch (e) {
       console.error("Failed to send question:", e);
-      setError(true);
+      setError(t.questionSendError || "Erro ao enviar pergunta. Tenta novamente.");
     }
     setIsSending(false);
     setSubmitted(success);
@@ -75,7 +81,7 @@ export default function DoubtsTab({
         <form onSubmit={handleSubmit} className="space-y-4 md:space-y-6">
           {error && (
             <div className="bg-rose-50/90 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/60 rounded-2xl p-4 text-rose-800 dark:text-rose-300 text-sm" role="alert">
-              {t.questionSendError || "Erro ao enviar pergunta. Tenta novamente."}
+              {error}
             </div>
           )}
           <div>
@@ -83,6 +89,7 @@ export default function DoubtsTab({
             <input
               id="question-name"
               type="text"
+              maxLength={100}
               value={questionForm.name}
               onChange={(e) => setQuestionForm((prev) => ({ ...prev, name: e.target.value }))}
               className="w-full p-3 md:p-4 rounded-2xl border-2 border-gray-100 dark:border-gray-600 dark:bg-gray-700 focus:border-primary outline-none transition text-sm md:text-base"

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { contraceptiveMethods, ContraceptiveMethod } from "@/data/content-contraceptives";
 import { BookmarkItem } from "@/types";
+import { normalizeForSearch } from "@/lib/text";
 
 interface ContraceptiveComparatorProps {
   onBookmark?: (item: BookmarkItem) => void;
@@ -37,11 +38,11 @@ export default function ContraceptiveComparator({
     if (filterFreeInSNS && !method.freeInSNS) return false;
     if (filterNoPrescription && method.requiresPrescription) return false;
     if (searchQuery.trim()) {
-      const q = searchQuery.toLowerCase();
+      const q = normalizeForSearch(searchQuery.trim());
       return (
-        method.name.toLowerCase().includes(q) ||
-        method.howItWorks.toLowerCase().includes(q) ||
-        method.categoryLabel.toLowerCase().includes(q)
+        normalizeForSearch(method.name).includes(q) ||
+        normalizeForSearch(method.howItWorks).includes(q) ||
+        normalizeForSearch(method.categoryLabel).includes(q)
       );
     }
     return true;
@@ -486,6 +487,7 @@ export default function ContraceptiveComparator({
               <button
                 onClick={() => setShowComparisonModal(false)}
                 className="p-2 text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 text-lg"
+                aria-label="Fechar"
               >
                 ✕
               </button>

@@ -33,7 +33,7 @@ O ciclo divide-se em fases:
 
 2. Ovulação (cerca do dia 14): O ovário liberta um óvulo maduro que viaja pelas trompas de Falópio. É o ponto mais fértil do ciclo. Algumas mulheres sentem uma leve dor no lado do abdómen (dor de ovulação ou "mittelschmerz").
 
-3. Fase lútea (dias 15-28): O corpo prepara-se para uma possível gravidez. O endométrio continua a espessar-se. Se não houver fecundação, os níveis de progesterona caem, o endométrio se descama e a menstruação recomeça.
+3. Fase lútea (dias 15-28): O corpo prepara-se para uma possível gravidez. O endométrio continua a espessar-se. Se não houver fecundação, os níveis de progesterona caem, o endométrio descama-se e a menstruação recomeça.
 
 Sintomas comuns ao longo do ciclo:
 - Antes da menstruação (PMS): cólicas, inchaço, acne, alterações de humor, dores de cabeça, sensibilidade nas mamas.
@@ -42,7 +42,7 @@ Sintomas comuns ao longo do ciclo:
 Gestão da higiene menstrual:
 - Pensos higiénicos: fáceis de usar, existem de vários tamanhos e absorções.
 - Tampões: inseridos na vagina, devem ser trocados a cada 4-8 horas para prevenir a Síndrome do Choque Tóxico (SCT).
-- Copas menstruais: reutilizáveis, ecológicas e económicas. Podem ser usadas até 12 horas.
+- Copos menstruais: reutilizáveis, ecológicos e económicos. Podem ser usados até 12 horas.
 - Cuecas menstruais: absorvem o fluxo sem necessidade de produto adicional.
 
 Quando consultar um médico:
@@ -163,7 +163,7 @@ O mais importante: não te compares com o que vês na pornografia — esses corp
 
 4. Métodos Comportamentais — menos fiáveis:
 - Coito interrompido ("retirar antes"): Eficácia real de apenas 78%. Não é fiável nem protege de IST.
-- Métodos de awareness da fertilidade (temperatura, muco): Exigem formação e disciplina. Eficácia: 75-88%.
+- Métodos de perceção da fertilidade (temperatura, muco): Exigem formação e disciplina. Eficácia: 75-88%.
 
 5. Contraceção de Emergência:
 - Pílula do dia seguinte: Tomada até 72h após a relação (quanto mais cedo, mais eficaz). Não é método regular.

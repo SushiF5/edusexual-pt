@@ -268,4 +268,19 @@ it("renders comparison table with correct headers", () => {
     const icon = screen.getByText("🛡️");
     expect(icon).toHaveAttribute("aria-hidden", "true");
   });
+
+  it("renders newly added contraceptive methods (minipill, injection, diaphragm)", () => {
+    render(<ContraceptiveComparator onBookmark={mockOnBookmark} isBookmarked={mockIsBookmarked} />);
+    expect(screen.getByText(/minipílula \(só de progestagénio\)/i)).toBeInTheDocument();
+    expect(screen.getByText(/injeção contracetiva \(trimestral\)/i)).toBeInTheDocument();
+    expect(screen.getByText(/diafragma vaginal/i)).toBeInTheDocument();
+  });
+
+  it("matches accented contraceptive names when searching without accents", () => {
+    render(<ContraceptiveComparator onBookmark={mockOnBookmark} isBookmarked={mockIsBookmarked} />);
+    const input = screen.getByPlaceholderText(/pesquisar por método/i);
+    fireEvent.change(input, { target: { value: "injecao" } });
+    expect(screen.getByText(/injeção contracetiva \(trimestral\)/i)).toBeInTheDocument();
+    expect(screen.queryByText(/preservativo externo/i)).not.toBeInTheDocument();
+  });
 });

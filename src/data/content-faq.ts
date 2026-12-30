@@ -53,7 +53,7 @@ export const frequentlyAskedQuestions: FAQEntry[] = [
     id: "faq-falar-pais",
     audience: ["jovens"],
     question: "Como falar com os meus pais sobre sexualidade?",
-    answer: "Escolhe um momento calmo, sem pressa. Podes começar com algo como 'Tenho algumas dúvidas sobre...' ou usar um programa de TV ou notícia como desculpa para iniciar a conversa. Se não te sentes confortável com os teus pais, fala com um professor, enfermeiro do escola ou outro adulto de confiança."
+    answer: "Escolhe um momento calmo, sem pressa. Podes começar com algo como 'Tenho algumas dúvidas sobre...' ou usar um programa de TV ou notícia como desculpa para iniciar a conversa. Se não te sentes confortável com os teus pais, fala com um professor, enfermeiro da escola ou outro adulto de confiança."
   },
   {
     id: "faq-gravidez",

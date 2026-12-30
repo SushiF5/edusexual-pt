@@ -31,7 +31,7 @@ describe("GlossaryTab", () => {
     mount(<GlossaryTab onBookmark={onBookmark} isBookmarked={isBookmarked} />);
     const categoryTodos = screen.getAllByRole("button", { name: /todos os termos/i });
     expect(categoryTodos[0]).toHaveClass("bg-primary");
-    expect(screen.getByRole("button", { name: /anatomia/i })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /^anatomia$/i })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /saúde & prevenção/i })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /identidade & género/i })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /direitos & sns/i })).toBeInTheDocument();
@@ -48,7 +48,7 @@ describe("GlossaryTab", () => {
 
   it("filters terms by category when clicking a pill", () => {
     mount(<GlossaryTab onBookmark={onBookmark} isBookmarked={isBookmarked} />);
-    const anatomiaPill = screen.getByRole("button", { name: /anatomia/i });
+    const anatomiaPill = screen.getByRole("button", { name: /^anatomia$/i });
     fireEvent.click(anatomiaPill);
     expect(anatomiaPill).toHaveClass("bg-primary");
     const categoryTodos = screen.getAllByRole("button", { name: /todos os termos/i });
@@ -110,15 +110,28 @@ describe("GlossaryTab", () => {
     expect(screen.getByText(/acordo mútuo/i)).toBeInTheDocument();
   });
 
-  it("renders clickable tags", () => {
+  it("filters terms when clicking an accessible tag button", async () => {
     mount(<GlossaryTab onBookmark={onBookmark} isBookmarked={isBookmarked} />);
-    const tag = screen.getByText(/#anatomia/i);
-    expect(tag).toBeInTheDocument();
+    const tagBtn = screen.getByRole("button", { name: "#anatomia" });
+    fireEvent.click(tagBtn);
+    await waitFor(() => {
+      expect(screen.getByPlaceholderText(/pesquisar termo/i)).toHaveValue("anatomia");
+    });
+  });
+
+  it("matches accented glossary terms when searching without accents", async () => {
+    mount(<GlossaryTab onBookmark={onBookmark} isBookmarked={isBookmarked} />);
+    fireEvent.change(screen.getByPlaceholderText(/pesquisar termo/i), {
+      target: { value: "clitoris" },
+    });
+    await waitFor(() => {
+      expect(screen.getAllByText(/clitóris/i).length).toBeGreaterThan(0);
+    });
   });
 
   it("shows empty state message when no terms match category", async () => {
     mount(<GlossaryTab onBookmark={onBookmark} isBookmarked={isBookmarked} />);
-    fireEvent.click(screen.getByRole("button", { name: /anatomia/i }));
+    fireEvent.click(screen.getByRole("button", { name: /^anatomia$/i }));
     fireEvent.change(screen.getByPlaceholderText(/pesquisar termo/i), {
       target: { value: "xyzinexistente123" },
     });

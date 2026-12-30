@@ -4,6 +4,7 @@ import { useState, useMemo } from "react";
 import { glossaryTerms } from "@/data/content-glossary";
 import { BookmarkItem } from "@/types";
 import { useI18n } from "@/i18n";
+import { normalizeForSearch } from "@/lib/text";
 
 interface GlossaryTabProps {
   onBookmark?: (item: BookmarkItem) => void;
@@ -47,11 +48,11 @@ export default function GlossaryTab({
         return false;
 
       if (searchQuery.trim()) {
-        const q = searchQuery.toLowerCase();
-        const inTerm = item.term.toLowerCase().includes(q);
-        const inDef = item.definition.toLowerCase().includes(q);
-        const inContext = item.detailedContext.toLowerCase().includes(q);
-        const inTags = item.tags.some((tag) => tag.toLowerCase().includes(q));
+        const q = normalizeForSearch(searchQuery.trim());
+        const inTerm = normalizeForSearch(item.term).includes(q);
+        const inDef = normalizeForSearch(item.definition).includes(q);
+        const inContext = normalizeForSearch(item.detailedContext).includes(q);
+        const inTags = item.tags.some((tag) => normalizeForSearch(tag).includes(q));
         return inTerm || inDef || inContext || inTags;
       }
       return true;
@@ -86,7 +87,9 @@ export default function GlossaryTab({
           <span className="absolute left-4 top-3.5 text-gray-400 text-lg">🔍</span>
           {searchQuery && (
             <button
+              type="button"
               onClick={() => setSearchQuery("")}
+              aria-label="Limpar pesquisa"
               className="absolute right-4 top-3.5 text-gray-400 hover:text-gray-600 text-sm font-bold"
             >
               ✕
@@ -199,13 +202,14 @@ export default function GlossaryTab({
               {/* Tags */}
               <div className="flex flex-wrap gap-1.5 pt-2 border-t border-gray-50 dark:border-gray-700/50">
                 {item.tags.map((tag) => (
-                  <span
+                  <button
                     key={tag}
+                    type="button"
                     onClick={() => setSearchQuery(tag)}
                     className="text-[10px] font-medium px-2 py-0.5 rounded-md bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400 cursor-pointer hover:bg-primary/10 hover:text-primary transition"
                   >
                     #{tag}
-                  </span>
+                  </button>
                 ))}
               </div>
             </div>

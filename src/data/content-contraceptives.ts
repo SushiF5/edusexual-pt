@@ -255,5 +255,83 @@ export const contraceptiveMethods: ContraceptiveMethod[] = [
     ],
     howToUse: "Tomar o mais depressa possível após a relação de risco (idealmente nas primeiras 12 a 24 horas). Se ocorrer vómito nas primeiras 3 horas, deve repetir-se a toma.",
     snsNotes: "Fornecida gratuitamente e sem burocracia nos Centros de Saúde / USF e Urgências Hospitalares em Portugal, ou comprada diretamente em farmácias."
+  },
+  {
+    id: "minipilula",
+    name: "Minipílula (Só de Progestagénio)",
+    category: "hormonal",
+    categoryLabel: "Método Hormonal sem Estrogénio",
+    icon: "🩵",
+    typicalEfficacy: 93,
+    perfectEfficacy: 99.7,
+    protectsSTIs: false,
+    requiresPrescription: true,
+    freeInSNS: true,
+    duration: "Toma diária contínua (sem pausa)",
+    howItWorks: "Contém apenas progestagénio (sem estrogénio), espessando o muco cervical e, nas formulações modernas, inibindo também a ovulação.",
+    pros: [
+      "Segura durante a amamentação e para quem não pode tomar estrogénio (ex: enxaqueca com aura ou fumadoras >35 anos)",
+      "Sem semana de pausa — reduz cólicas e pode suspender a menstruação",
+      "Totalmente reversível após parar a toma"
+    ],
+    cons: [
+      "NÃO protege contra ISTs",
+      "Exige rigor no horário diário (especialmente formulações mais antigas)",
+      "Pode causar pequenas hemorragias irregulares nos primeiros meses"
+    ],
+    howToUse: "Tomar 1 comprimido todos os dias à mesma hora, sem fazer dias de pausa entre embalagens.",
+    snsNotes: "Prescrita e fornecida gratuitamente nas consultas de planeamento familiar do SNS."
+  },
+  {
+    id: "injecao-contracetiva",
+    name: "Injeção Contracetiva (Trimestral)",
+    category: "hormonal",
+    categoryLabel: "Método Hormonal sem Estrogénio",
+    icon: "💉",
+    typicalEfficacy: 96,
+    perfectEfficacy: 99.8,
+    protectsSTIs: false,
+    requiresPrescription: true,
+    freeInSNS: true,
+    duration: "12 em 12 semanas (3 meses)",
+    howItWorks: "Injeção intramuscular de progestagénio de libertação prolongada que impede a ovulação e espessa o muco cervical durante 3 meses.",
+    pros: [
+      "Apenas 4 administrações por ano (não requer rotina diária)",
+      "Sem estrogénio e compatível com a amamentação",
+      "Pode reduzir significativamente ou eliminar a menstruação"
+    ],
+    cons: [
+      "NÃO protege contra ISTs",
+      "O retorno da fertilidade pode demorar alguns meses após a última injeção",
+      "Requer deslocação periódica ao centro de saúde ou farmácia"
+    ],
+    howToUse: "Administrada por enfermeiro(a) ou profissional de saúde no glúteo ou braço a cada 12 semanas.",
+    snsNotes: "Disponível mediante prescrição médica no SNS, com administração nos cuidados de saúde primários."
+  },
+  {
+    id: "diafragma",
+    name: "Diafragma Vaginal",
+    category: "barreira",
+    categoryLabel: "Método de Barreira (Sem Hormonas)",
+    icon: "🫧",
+    typicalEfficacy: 83,
+    perfectEfficacy: 94,
+    protectsSTIs: false,
+    requiresPrescription: false,
+    freeInSNS: false,
+    duration: "Reutilizável (até ~2 anos com cuidados)",
+    howItWorks: "Cúpula flexível de silicone colocada na vagina antes da relação para cobrir o colo do útero, usada em conjunto com gel espermicida.",
+    pros: [
+      "Totalmente livre de hormonas e reutilizável",
+      "Pode ser colocado até 2 horas antes da relação sexual",
+      "Não é sentido pela maioria dos casais durante a relação"
+    ],
+    cons: [
+      "NÃO protege de forma fiável contra ISTs (ao contrário do preservativo)",
+      "Requer avaliação inicial do tamanho e prática na colocação",
+      "Deve permanecer colocado pelo menos 6 horas após a relação"
+    ],
+    howToUse: "Aplicar gel espermicida, dobrar e inserir na vagina cobrindo o colo do útero antes da relação. Retirar apenas 6 a 24 horas depois, lavar com água morna e sabão neutro.",
+    snsNotes: "Menor disponibilidade comercial em Portugal; aconselhamento sobre tamanho e uso pode ser pedido em consultas de planeamento familiar ou na APF."
   }
 ];

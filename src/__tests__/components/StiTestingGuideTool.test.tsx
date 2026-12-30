@@ -108,4 +108,24 @@ describe("StiTestingGuideTool", () => {
     render(<StiTestingGuideTool onBookmark={onBookmark} isBookmarked={isBookmarked} />);
     expect(screen.getByRole("button", { name: /remover dos favoritos|guardado/i })).toBeInTheDocument();
   });
+
+  it("renders newly added STIs (Hepatitis B and Trichomoniasis)", () => {
+    render(<StiTestingGuideTool />);
+    expect(screen.getByText(/hepatite b \(vhb\)/i)).toBeInTheDocument();
+    expect(screen.getByText(/tricomoníase \(trichomonas vaginalis\)/i)).toBeInTheDocument();
+  });
+
+  it("filters testing centres in Centro and Alentejo and supports accent-free search", () => {
+    render(<StiTestingGuideTool />);
+    const select = screen.getByRole("combobox");
+    fireEvent.change(select, { target: { value: "Centro" } });
+    expect(screen.getByText(/apf centro — delegação de coimbra/i)).toBeInTheDocument();
+    expect(screen.queryByText(/apf norte/i)).not.toBeInTheDocument();
+
+    fireEvent.change(select, { target: { value: "all" } });
+    fireEvent.change(screen.getByPlaceholderText(/pesquisar centro ou cidade/i), {
+      target: { value: "evora" },
+    });
+    expect(screen.getByText(/apf alentejo — delegação de évora/i)).toBeInTheDocument();
+  });
 });

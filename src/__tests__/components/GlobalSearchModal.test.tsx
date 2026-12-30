@@ -119,4 +119,49 @@ describe("GlobalSearchModal", () => {
     fireEvent.click(container.querySelector(".bg-black\\/60")!);
     expect(onClose).toHaveBeenCalledTimes(1);
   });
+
+  it("matches accented content when searching without accents", async () => {
+    mount(
+      <GlobalSearchModal isOpen={true} onClose={onClose} onNavigateTab={onNavigateTab} />
+    );
+    fireEvent.change(screen.getByPlaceholderText(/pesquisar/i), {
+      target: { value: "pilula" },
+    });
+    await waitFor(() => {
+      expect(screen.getAllByText(/pílula do dia seguinte/i).length).toBeGreaterThanOrEqual(2);
+    });
+  });
+
+  it("indexes step-by-step guides and navigates to ferramentas/steps", async () => {
+    mount(
+      <GlobalSearchModal isOpen={true} onClose={onClose} onNavigateTab={onNavigateTab} />
+    );
+    fireEvent.change(screen.getByPlaceholderText(/pesquisar/i), {
+      target: { value: "PEP (72h)" },
+    });
+    const match = await screen.findByText(/risco de exposição ao vih: como aceder à pep/i);
+    expect(match).toBeInTheDocument();
+    expect(screen.getByText(/Ir para Ferramentas/i)).toBeInTheDocument();
+    fireEvent.click(match);
+    expect(onNavigateTab).toHaveBeenCalledWith("ferramentas", "steps");
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it("supports keyboard arrow navigation and Enter to select a result", async () => {
+    mount(
+      <GlobalSearchModal isOpen={true} onClose={onClose} onNavigateTab={onNavigateTab} />
+    );
+    const input = screen.getByPlaceholderText(/pesquisar/i);
+    fireEvent.change(input, { target: { value: "pilula" } });
+    const options = await screen.findAllByRole("option");
+    expect(options.length).toBeGreaterThanOrEqual(2);
+    expect(options[0]).toHaveAttribute("aria-selected", "true");
+
+    fireEvent.keyDown(input, { key: "ArrowDown" });
+    expect(options[1]).toHaveAttribute("aria-selected", "true");
+
+    fireEvent.keyDown(input, { key: "Enter" });
+    expect(onNavigateTab).toHaveBeenCalledTimes(1);
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
 });

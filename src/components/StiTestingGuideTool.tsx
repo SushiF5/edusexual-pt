@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { STIS_DATA, TESTING_CENTRES_PORTUGAL, StiItem } from "@/data/content-stis";
 import { BookmarkItem } from "@/types";
+import { normalizeForSearch } from "@/lib/text";
 
 interface StiTestingGuideToolProps {
   onBookmark?: (item: BookmarkItem) => void;
@@ -18,12 +19,16 @@ export default function StiTestingGuideTool({
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedRegion, setSelectedRegion] = useState<string>("all");
 
+  const availableRegions = Array.from(new Set(TESTING_CENTRES_PORTUGAL.map((c) => c.region)));
+
   const filteredCentres = TESTING_CENTRES_PORTUGAL.filter((c) => {
     const matchesRegion = selectedRegion === "all" ? true : c.region === selectedRegion;
+    const q = normalizeForSearch(searchQuery.trim());
     const matchesSearch =
-      c.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      c.city.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      c.features.some((f) => f.toLowerCase().includes(searchQuery.toLowerCase()));
+      !q ||
+      normalizeForSearch(c.name).includes(q) ||
+      normalizeForSearch(c.city).includes(q) ||
+      c.features.some((f) => normalizeForSearch(f).includes(q));
     return matchesRegion && matchesSearch;
   });
 
@@ -256,7 +261,7 @@ export default function StiTestingGuideTool({
                       : "bg-gray-50 dark:bg-gray-800 border-gray-200 dark:border-gray-700 text-gray-500"
                   }`}
                 >
-                  <span className="font-bold block truncate">{sti.name.split(" ")[0]}</span>
+                  <span className="font-bold block truncate">{sti.name.replace(/\s*\(.*\)$/, "").split(" / ")[0]}</span>
                   <div className="text-[11px]">
                     {isReady ? (
                       <span className="font-bold text-emerald-600 dark:text-emerald-400">
@@ -309,9 +314,11 @@ export default function StiTestingGuideTool({
               aria-label="Filtrar centros por região"
             >
               <option value="all">Todas as Regiões</option>
-              <option value="Lisboa e Vale do Tejo">Lisboa e Vale do Tejo</option>
-              <option value="Norte">Norte</option>
-              <option value="Algarve">Algarve</option>
+              {availableRegions.map((region) => (
+                <option key={region} value={region}>
+                  {region}
+                </option>
+              ))}
             </select>
           </div>
         </div>

@@ -4,6 +4,7 @@ import { useState, useMemo } from "react";
 import { frequentlyAskedQuestions } from "@/data/content";
 import { useI18n } from "@/i18n/context";
 import { Audience } from "@/types";
+import { normalizeForSearch } from "@/lib/text";
 
 interface FaqTabProps {
   audience: Audience;
@@ -16,12 +17,12 @@ export default function FaqTab({ audience }: FaqTabProps) {
 
   const filteredFaq = useMemo(() => {
     const byAudience = frequentlyAskedQuestions.filter((faq) => faq.audience.includes(audience));
-    const q = searchQuery.trim().toLowerCase();
+    const q = normalizeForSearch(searchQuery.trim());
     if (!q) return byAudience;
     return byAudience.filter(
       (faq) =>
-        faq.question.toLowerCase().includes(q) ||
-        faq.answer.toLowerCase().includes(q)
+        normalizeForSearch(faq.question).includes(q) ||
+        normalizeForSearch(faq.answer).includes(q)
     );
   }, [audience, searchQuery]);
 
